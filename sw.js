@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pk-td-matrix-v4.0';
+const CACHE_NAME = 'pk-td-matrix-v4.2';
 const CORE_ASSETS = [
   './',
   './index.html',

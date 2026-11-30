@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PK-TD-Matrix" />
-  <title>PK-TD-Matrix v4.0 | ระบบวิเคราะห์สมุฏฐานด้วยชีพจรตรีธาตุ 10 กลุ่มอาการ</title>
+  <title>PK-TD-Matrix v4.2 | ระบบวิเคราะห์สมุฏฐานด้วยชีพจรตรีธาตุ 10 กลุ่มอาการ</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -31,12 +31,12 @@
       --text: #1e293b;
       --muted: #64748b;
       --border: #cbd5e1;
-      --vata: #0284c7;
-      --vata-bg: #e0f2fe;
+      --vata: #16a34a;
+      --vata-bg: #dcfce7;
       --pitta: #dc2626;
       --pitta-bg: #fee2e2;
-      --semha: #059669;
-      --semha-bg: #d1fae5;
+      --semha: #2563eb;
+      --semha-bg: #dbeafe;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -575,7 +575,7 @@
     .trait-chip.selected-vata {
       border-color: var(--vata);
       background: var(--vata-bg);
-      color: #0369a1;
+      color: #166534;
       font-weight: 600;
     }
     .trait-chip.selected-pitta {
@@ -587,7 +587,7 @@
     .trait-chip.selected-semha {
       border-color: var(--semha);
       background: var(--semha-bg);
-      color: #065f46;
+      color: #1e40af;
       font-weight: 600;
     }
     .trait-chip.selected-neutral {
@@ -838,6 +838,140 @@
       border-radius: 8px;
       margin-bottom: 10px;
     }
+    
+    /* =========================================================
+       9-LEVEL TASTE POTENCY COLOR SCALE (สเกลสีรสยา 9 ระดับ)
+       ========================================================= */
+    .taste9-widget {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 11px 9px;
+      margin-top: 2px;
+    }
+    .taste9-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 0.81rem;
+    }
+    .taste9-badge {
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.16);
+    }
+    .taste9-zones {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .taste9-bar {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 3px;
+      align-items: end;
+      padding-top: 14px;
+      position: relative;
+    }
+    .t9-seg {
+      height: 22px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      opacity: 0.30;
+      transition: transform 0.2s, opacity 0.2s;
+      position: relative;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+    }
+    .t9-seg.in-zone {
+      opacity: 0.92;
+      height: 24px;
+    }
+    .t9-seg.active {
+      opacity: 1;
+      height: 28px;
+      transform: translateY(-2px);
+      box-shadow: 0 3px 8px rgba(15, 41, 74, 0.32), 0 0 0 2.5px #0f294a;
+      z-index: 2;
+      font-size: 0.82rem;
+    }
+    .t9-seg.active::before {
+      content: "▼";
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.7rem;
+      color: #0f294a;
+      text-shadow: none;
+      line-height: 1;
+    }
+    .taste9-sublabels {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 3px;
+      margin-top: 4px;
+      text-align: center;
+      font-size: 0.58rem;
+      color: #64748b;
+      line-height: 1.15;
+    }
+    .taste9-sublabels span.active-lbl {
+      color: #0f294a;
+      font-weight: 700;
+    }
+    .taste9-legend-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .taste9-legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 5px;
+      margin-top: 7px;
+    }
+    .taste9-legend-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 4px 7px;
+    }
+    .t9-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.64rem;
+      font-weight: 700;
+    }
+
     .krasai-highlight {
       grid-column: 1 / -1;
       background: #ecfdf5;
@@ -961,7 +1095,7 @@
         <img src="./icon-192.png" alt="PK-TD-Matrix Logo" class="brand-logo" onerror="this.style.display='none'" />
         <div>
           <div class="brand-title">
-            PK-TD-Matrix <span class="badge-gold">v4.0 Pro</span>
+            PK-TD-Matrix <span class="badge-gold">v4.2 Pro</span>
           </div>
           <div class="brand-sub">พัฒนาโดย นายศาสตรา คำมุลตรี แพทย์แผนไทยปฏิบัติการ โรงพยาบาลพังโคน จังหวัดสกลนคร</div>
         </div>
@@ -1122,8 +1256,8 @@
                   <line x1="103" y1="168" x2="103" y2="320" stroke="#ef4444" stroke-width="3.5" stroke-dasharray="6 4" opacity="0.55"/>
 
                   <g class="pulse-hotspot" id="hotspot-0" onclick="selectPulsePoint(0)">
-                    <circle id="pulse-ring-0" cx="103" cy="194" r="19" fill="#0284c7" class="ring-normal"/>
-                    <circle id="pulse-dot-0" cx="103" cy="194" r="14" fill="#0284c7" stroke="#ffffff" stroke-width="3"/>
+                    <circle id="pulse-ring-0" cx="103" cy="194" r="19" fill="#16a34a" class="ring-normal"/>
+                    <circle id="pulse-dot-0" cx="103" cy="194" r="14" fill="#16a34a" stroke="#ffffff" stroke-width="3"/>
                     <text x="103" y="199" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">1</text>
                   </g>
 
@@ -1134,8 +1268,8 @@
                   </g>
 
                   <g class="pulse-hotspot" id="hotspot-2" onclick="selectPulsePoint(2)">
-                    <circle id="pulse-ring-2" cx="103" cy="278" r="19" fill="#059669" class="ring-normal"/>
-                    <circle id="pulse-dot-2" cx="103" cy="278" r="14" fill="#059669" stroke="#ffffff" stroke-width="3"/>
+                    <circle id="pulse-ring-2" cx="103" cy="278" r="19" fill="#2563eb" class="ring-normal"/>
+                    <circle id="pulse-dot-2" cx="103" cy="278" r="14" fill="#2563eb" stroke="#ffffff" stroke-width="3"/>
                     <text x="103" y="283" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">3</text>
                   </g>
                 </g>
@@ -1144,20 +1278,20 @@
                   <text x="18" y="84" fill="#0f294a" font-size="11" font-weight="700">ด้านหัวแม่มือ</text>
                   <text x="18" y="97" fill="#64748b" font-size="10">(ข้อมือขวา)</text>
 
-                  <line x1="120" y1="194" x2="174" y2="194" stroke="#0284c7" stroke-width="1.5"/>
-                  <rect x="174" y="179" width="94" height="30" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
-                  <text x="221" y="192" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">1. นิ้วชี้ (วาตะ)</text>
-                  <text x="221" y="204" text-anchor="middle" fill="#0284c7" font-size="9.5">ธาตุลม • ชิดข้อมือ</text>
+                  <line x1="120" y1="194" x2="174" y2="194" stroke="#16a34a" stroke-width="1.5"/>
+                  <rect x="174" y="179" width="94" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+                  <text x="221" y="192" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">1. นิ้วชี้ (วาตะ)</text>
+                  <text x="221" y="204" text-anchor="middle" fill="#16a34a" font-size="9.5">ธาตุลม • ชิดข้อมือ</text>
 
                   <line x1="120" y1="236" x2="174" y2="236" stroke="#dc2626" stroke-width="1.5"/>
                   <rect x="174" y="221" width="94" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
                   <text x="221" y="234" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">2. นิ้วกลาง (ปิตตะ)</text>
                   <text x="221" y="246" text-anchor="middle" fill="#dc2626" font-size="9.5">ธาตุไฟ • ตำแหน่งกลาง</text>
 
-                  <line x1="120" y1="278" x2="174" y2="278" stroke="#059669" stroke-width="1.5"/>
-                  <rect x="174" y="263" width="94" height="30" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/>
-                  <text x="221" y="276" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700">3. นิ้วนาง (เสมหะ)</text>
-                  <text x="221" y="288" text-anchor="middle" fill="#059669" font-size="9.5">ธาตุน้ำ • ทางข้อศอก</text>
+                  <line x1="120" y1="278" x2="174" y2="278" stroke="#2563eb" stroke-width="1.5"/>
+                  <rect x="174" y="263" width="94" height="30" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+                  <text x="221" y="276" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="700">3. นิ้วนาง (เสมหะ)</text>
+                  <text x="221" y="288" text-anchor="middle" fill="#2563eb" font-size="9.5">ธาตุน้ำ • ทางข้อศอก</text>
                 </g>
               </svg>
             </div>
@@ -1374,6 +1508,7 @@
           </div>
         </div>
 
+        <div id="catalog-taste9-legend"></div>
         <div id="catalog-list"></div>
       </section>
     </div>
@@ -1664,9 +1799,9 @@
         }
 
         const channels = [
-          { idx: 0, label: '1. วาตะ (นิ้วชี้)', color: '#38bdf8', baseY: 28 },
+          { idx: 0, label: '1. วาตะ (นิ้วชี้)', color: '#4ade80', baseY: 28 },
           { idx: 1, label: '2. ปิตตะ (นิ้วกลาง)', color: '#f87171', baseY: 80 },
-          { idx: 2, label: '3. เสมหะ (นิ้วนาง)', color: '#34d399', baseY: 132 }
+          { idx: 2, label: '3. เสมหะ (นิ้วนาง)', color: '#60a5fa', baseY: 132 }
         ];
 
         channels.forEach(ch => {
@@ -1801,7 +1936,7 @@
     const HERBAL_DB = [
       // 1. FEVER
       {
-        id: 'FEV-01', syndrome: 'fever', name: 'ยาห้าราก (เบญจโลกวิเชียร)',
+        id: 'FEV-01', tasteLevel: 9, syndrome: 'fever', name: 'ยาห้าราก (เบญจโลกวิเชียร)',
         primaryDosha: ['pitta'], wind: 'ไม่มีลมกองแทรกเด่น',
         somutthanText: 'ปิตตะสมุฏฐาน (เอกโทษปิตตะ)',
         tastes: 'ขม 40%, เย็น 30%, ฝาด 30%',
@@ -1815,7 +1950,7 @@
         flags: ['preg']
       },
       {
-        id: 'FEV-02', syndrome: 'fever', name: 'ยาจันทน์ลีลา',
+        id: 'FEV-02', tasteLevel: 8, syndrome: 'fever', name: 'ยาจันทน์ลีลา',
         primaryDosha: ['pitta', 'semha'], wind: 'ลมกองละเอียดเล็กน้อย',
         somutthanText: 'ปิตตะร่วมเสมหะ (โทโทษ)',
         tastes: 'ขม 54.6%, เผ็ดร้อน 29.7%, เย็น 12.1%, หวาน 6.1%',
@@ -1829,7 +1964,7 @@
         flags: ['preg', 'warfarin']
       },
       {
-        id: 'FEV-03', syndrome: 'fever', name: 'ยาเขียวหอม',
+        id: 'FEV-03', tasteLevel: 6, syndrome: 'fever', name: 'ยาเขียวหอม',
         primaryDosha: ['pitta', 'semha'], wind: 'ลมกองละเอียด',
         somutthanText: 'ปิตตะร่วมเสมหะ (ร้อนใน กระหายน้ำ)',
         tastes: 'จืด 27.9%, ขม 25%, หอมเย็น 16.6%, ฝาด 15.3%, เผ็ดร้อน 11%',
@@ -1843,7 +1978,7 @@
         flags: []
       },
       {
-        id: 'FEV-04', syndrome: 'fever', name: 'ยาประสะจันทน์แดง',
+        id: 'FEV-04', tasteLevel: 7, syndrome: 'fever', name: 'ยาประสะจันทน์แดง',
         primaryDosha: ['pitta', 'vata'], wind: 'ลมกองหยาบ',
         somutthanText: 'ปิตตะร่วมวาตะ (ตัวร้อนจัด ปวดศีรษะ)',
         tastes: 'ขม 54.4%, ฝาด 16.4%, จืด 12.5%, มัน 6.3%, หอมเย็น 5.2%',
@@ -1859,7 +1994,7 @@
 
       // 2. COUGH
       {
-        id: 'COU-01', syndrome: 'cough', name: 'ยาประสะมะแว้ง',
+        id: 'COU-01', tasteLevel: 4, syndrome: 'cough', name: 'ยาประสะมะแว้ง',
         primaryDosha: ['semha', 'vata'], wind: 'ลมกองหยาบ',
         somutthanText: 'เสมหะกำเริบร่วมวาตะ (โทโทษ)',
         tastes: 'เปรี้ยว 26.6%, ขม 25%, เผ็ดร้อน 25%',
@@ -1873,11 +2008,11 @@
         flags: []
       },
       {
-        id: 'COU-02', syndrome: 'cough', name: 'ยาแก้ไอผสมมะขามป้อม สูตร 2',
+        id: 'COU-02', tasteLevel: 5, syndrome: 'cough', name: 'ยาแก้ไอผสมมะขามป้อม สูตร 2',
         primaryDosha: ['pitta', 'semha'], wind: 'ลมกองหยาบ',
         somutthanText: 'ปิตตะร่วมเสมหะ (ไอแห้ง เสมหะเหนียว)',
         tastes: 'หวาน 64.5%, เปรี้ยว 17.8%',
-        taste9: 'สุขุม (ความแรงอันดับ 2)',
+        taste9: 'สุขุม-สุขุม (รสกลาง อันดับ 5)',
         kal3: 'หลังอาหาร / จิบเมื่อมีอาการ',
         element4: 'ธาตุไฟ / ธาตุน้ำ',
         krasaiYa: 'จิบยาโดยตรงไม่ต้องผสมน้ำ (ควรดื่มน้ำอุ่นตามหลังจิบยา 15 นาที)',
@@ -1887,11 +2022,11 @@
         flags: ['ht']
       },
       {
-        id: 'COU-03', syndrome: 'cough', name: 'ยาตรีผลา',
+        id: 'COU-03', tasteLevel: 8, syndrome: 'cough', name: 'ยาตรีผลา',
         primaryDosha: ['pitta'], wind: 'ลมกองละเอียด',
         somutthanText: 'ปิตตะกำเริบ (ไอร่วมร้อนใน คออักเสบ)',
         tastes: 'ขม 38.7%, ฝาด 33.3%, เปรี้ยว 28%',
-        taste9: 'เย็น (ความแรงอันดับ 3)',
+        taste9: 'เย็น-สุขุม (รสเย็นกลาง อันดับ 8)',
         kal3: 'ก่อนอาหาร',
         element4: 'ธาตุไฟ',
         krasaiYa: 'น้ำต้มสุกอุ่นๆ หรือน้ำผึ้งแท้เล็กน้อย (เมื่อคอแห้งระคายคอ)',
@@ -1901,11 +2036,11 @@
         flags: []
       },
       {
-        id: 'COU-04', syndrome: 'cough', name: 'ยาอมอำมฤควาที',
+        id: 'COU-04', tasteLevel: 7, syndrome: 'cough', name: 'ยาอมอำมฤควาที',
         primaryDosha: ['pitta'], wind: 'ลมกองละเอียด',
         somutthanText: 'ปิตตะระดับอ่อน (ระคายคอ เสียงแหบ)',
         tastes: 'หวาน 53.4%, ฝาด 19.1%, ขม 15.8%',
-        taste9: 'เย็น (ความแรงอันดับ 4)',
+        taste9: 'เย็น-ร้อน (รสเย็นอ่อน อันดับ 7)',
         kal3: 'ก่อนนอน / อมเมื่อระคายคอ',
         element4: 'ธาตุไฟ',
         krasaiYa: 'ละลายน้ำมะนาวแทรกเกลือเล็กน้อย หรืออมให้ละลายช้าๆ',
@@ -1915,7 +2050,7 @@
         flags: ['ht']
       },
       {
-        id: 'COU-05', syndrome: 'cough', name: 'ยาปราบชมพูทวีป',
+        id: 'COU-05', tasteLevel: 1, syndrome: 'cough', name: 'ยาปราบชมพูทวีป',
         primaryDosha: ['semha', 'vata'], wind: 'ลมกองหยาบ',
         somutthanText: 'เสมหะร่วมวาตะ (หวัดคัดจมูก น้ำมูกใส ภูมิแพ้อากาศ)',
         tastes: 'เผ็ดร้อนเด่น (เหงือกปลาหมอ พริกไทย ดีปลี ขิง)',
@@ -1931,7 +2066,7 @@
 
       // 3. PAIN
       {
-        id: 'PAI-01', syndrome: 'pain', name: 'ยาธรณีสันทะฆาต',
+        id: 'PAI-01', tasteLevel: 1, syndrome: 'pain', name: 'ยาธรณีสันทะฆาต',
         primaryDosha: ['vata'], wind: 'ลมกองหยาบ',
         somutthanText: 'วาตะกำเริบรุนแรง (เอกโทษวาตะ)',
         tastes: 'ร้อน 70.6%, ขม 17.0%, เค็ม 6.9%, เมาเบื่อ 5.5%',
@@ -1945,7 +2080,7 @@
         flags: ['preg', 'warfarin', 'ht', 'gi']
       },
       {
-        id: 'PAI-02', syndrome: 'pain', name: 'ยาสหัสธารา',
+        id: 'PAI-02', tasteLevel: 1, syndrome: 'pain', name: 'ยาสหัสธารา',
         primaryDosha: ['vata'], wind: 'ลมกองหยาบ',
         somutthanText: 'วาตะกำเริบทั่วไป (ปวดกล้ามเนื้อ ชาปลายมือเท้า)',
         tastes: 'เผ็ดร้อน 69.5%, ขม 11.3%, ร้อน 8.0%, เปรี้ยว 5.2%',
@@ -1959,7 +2094,7 @@
         flags: ['preg', 'warfarin', 'gi']
       },
       {
-        id: 'PAI-03', syndrome: 'pain', name: 'ยากษัยเส้น',
+        id: 'PAI-03', tasteLevel: 4, syndrome: 'pain', name: 'ยากษัยเส้น',
         primaryDosha: ['vata'], wind: 'ลมกองละเอียด',
         somutthanText: 'วาตะเรื้อรัง (ปวดตึงเส้นเอ็น เคลื่อนไหวลำบาก)',
         tastes: 'เผ็ดร้อน 51.8%, ขม 18.2%, ฝาด 7.8%, หอมเย็น 7.3%, หวาน 6.8%',
@@ -1973,7 +2108,7 @@
         flags: ['preg']
       },
       {
-        id: 'PAI-04', syndrome: 'pain', name: 'ยาเถาวัลย์เปรียง',
+        id: 'PAI-04', tasteLevel: 8, syndrome: 'pain', name: 'ยาเถาวัลย์เปรียง',
         primaryDosha: ['vata', 'pitta'], wind: 'ลมกองละเอียด',
         somutthanText: 'วาตะร่วมปิตตะ (ปวดเมื่อยร่วมอักเสบ ปวดบวมแดงร้อน)',
         tastes: 'เถาวัลย์เปรียง 100% (เฝื่อนเอียน)',
@@ -1987,7 +2122,7 @@
         flags: ['preg', 'gi']
       },
       {
-        id: 'PAI-05', syndrome: 'pain', name: 'ครีมไพล / น้ำมันไพล (ใช้ภายนอก)',
+        id: 'PAI-05', tasteLevel: 4, syndrome: 'pain', name: 'ครีมไพล / น้ำมันไพล (ใช้ภายนอก)',
         primaryDosha: ['vata', 'pitta'], wind: 'ลมกองหยาบเฉพาะที่',
         somutthanText: 'วาตะร่วมปิตตะเฉพาะที่ (ปวดบวม ข้อเข่าเสื่อม)',
         tastes: 'เผ็ดร้อน ฝาดเฝื่อน (เหง้าไพล)',
@@ -2003,7 +2138,7 @@
 
       // 4. GI
       {
-        id: 'GI-01', syndrome: 'gi', name: 'ยาธาตุอบเชย',
+        id: 'GI-01', tasteLevel: 4, syndrome: 'gi', name: 'ยาธาตุอบเชย',
         primaryDosha: ['vata', 'semha'], wind: 'ลมกองหยาบ',
         somutthanText: 'วาตะร่วมเสมหะ (ท้องอืดเฟ้อ ปริณามัคคีหย่อน)',
         tastes: 'เผ็ดร้อน หอมสุขุม (เปลือกอบเชยเทศ ชะเอมเทศ กานพลู)',
@@ -2017,7 +2152,7 @@
         flags: ['warfarin', 'preg']
       },
       {
-        id: 'GI-02', syndrome: 'gi', name: 'ยาประสะกะเพรา',
+        id: 'GI-02', tasteLevel: 2, syndrome: 'gi', name: 'ยาประสะกะเพรา',
         primaryDosha: ['vata'], wind: 'ลมกองหยาบ',
         somutthanText: 'วาตะกำเริบในกองธาตุ (จุกเสียดแน่นท้อง ลมตีขึ้น)',
         tastes: 'เผ็ดร้อน (ใบกะเพราแดง พริกไทย ดีปลี ขิง)',
@@ -2031,7 +2166,7 @@
         flags: ['gi', 'preg']
       },
       {
-        id: 'GI-03', syndrome: 'gi', name: 'ยาขมิ้นชัน',
+        id: 'GI-03', tasteLevel: 6, syndrome: 'gi', name: 'ยาขมิ้นชัน',
         primaryDosha: ['pitta', 'vata'], wind: 'ลมกองละเอียด',
         somutthanText: 'ปิตตะร่วมวาตะ (แผลในกระเพาะอาหาร กรดไหลย้อน)',
         tastes: 'ฝาด เอียน หอมเผ็ด (เหง้าขมิ้นชัน)',
@@ -2045,7 +2180,7 @@
         flags: ['warfarin']
       },
       {
-        id: 'GI-04', syndrome: 'gi', name: 'ยาเบญจกุล',
+        id: 'GI-04', tasteLevel: 1, syndrome: 'gi', name: 'ยาเบญจกุล',
         primaryDosha: ['vata', 'pitta', 'semha'], wind: 'ลมกองหยาบและละเอียด',
         somutthanText: 'กองธาตุทั้ง 4 หย่อน (เบื่ออาหาร อ่อนเพลีย ปรับธาตุ)',
         tastes: 'เผ็ดร้อน 5 พิกัด (ดีปลี ช้าพลู สะค้าน เจตมูลเพลิง เหง้าขิงแห้ง)',
@@ -2061,7 +2196,7 @@
 
       // 5. CONSTIPATION
       {
-        id: 'CON-01', syndrome: 'constip', name: 'ยามะขามแขก',
+        id: 'CON-01', tasteLevel: 2, syndrome: 'constip', name: 'ยามะขามแขก',
         primaryDosha: ['vata', 'pitta'], wind: 'ลมกองหยาบ',
         somutthanText: 'วาตะร่วมปิตตะ (ท้องผูก ถ่ายยาก อุจจาระแข็ง)',
         tastes: 'เปรี้ยว ขม เฝื่อน (ใบและฝักมะขามแขก)',
@@ -2075,7 +2210,7 @@
         flags: ['preg']
       },
       {
-        id: 'CON-02', syndrome: 'constip', name: 'ยาธรณีสันทะฆาต (แก้ท้องผูก/เถาดาน)',
+        id: 'CON-02', tasteLevel: 1, syndrome: 'constip', name: 'ยาธรณีสันทะฆาต (แก้ท้องผูก/เถาดาน)',
         primaryDosha: ['vata'], wind: 'ลมกองหยาบ',
         somutthanText: 'วาตะกำเริบ (ท้องผูกเรื้อรัง ร่วมเถาดานและปวดเมื่อย)',
         tastes: 'ร้อน 70.6%, ขม 17.0%, เค็ม 6.9%',
@@ -2089,7 +2224,7 @@
         flags: ['preg', 'warfarin', 'ht']
       },
       {
-        id: 'CON-03', syndrome: 'constip', name: 'ยาตรีผลา (ปรับสมดุลระบายอ่อนๆ)',
+        id: 'CON-03', tasteLevel: 8, syndrome: 'constip', name: 'ยาตรีผลา (ปรับสมดุลระบายอ่อนๆ)',
         primaryDosha: ['pitta', 'semha'], wind: 'ลมกองละเอียด',
         somutthanText: 'ปิตตะร่วมเสมหะ (ท้องผูกในผู้สูงอายุ ปรับธาตุ)',
         tastes: 'ขม 38.7%, ฝาด 33.3%, เปรี้ยว 28%',
@@ -2105,7 +2240,7 @@
 
       // 6. DIARRHEA
       {
-        id: 'DIA-01', syndrome: 'diarrhea', name: 'ยาเหลืองปิดสมุทร',
+        id: 'DIA-01', tasteLevel: 6, syndrome: 'diarrhea', name: 'ยาเหลืองปิดสมุทร',
         primaryDosha: ['vata', 'semha'], wind: 'ลมกองหยาบ',
         somutthanText: 'วาตะร่วมเสมหะ (ท้องเสียไม่ติดเชื้อ ถ่ายเป็นน้ำ)',
         tastes: 'ฝาดเด่น (ขมิ้นอ้อย ชันย้อย ครั่ง สีเสียดเทศ)',
@@ -2119,7 +2254,7 @@
         flags: []
       },
       {
-        id: 'DIA-02', syndrome: 'diarrhea', name: 'ยาธาตุบรรจบ',
+        id: 'DIA-02', tasteLevel: 4, syndrome: 'diarrhea', name: 'ยาธาตุบรรจบ',
         primaryDosha: ['vata'], wind: 'ลมกองหยาบ',
         somutthanText: 'วาตะกำเริบในลำไส้ (ท้องเสียร่วมท้องอืด ปวดมวน)',
         tastes: 'ฝาด ขม เผ็ดร้อน (สมอไทย โกฐก้านพร้าว กานพลู)',
@@ -2133,7 +2268,7 @@
         flags: ['preg']
       },
       {
-        id: 'DIA-03', syndrome: 'diarrhea', name: 'ยากล้วย (ผงกล้วยน้ำว้าดิบ)',
+        id: 'DIA-03', tasteLevel: 8, syndrome: 'diarrhea', name: 'ยากล้วย (ผงกล้วยน้ำว้าดิบ)',
         primaryDosha: ['pitta', 'semha'], wind: 'ลมกองละเอียด',
         somutthanText: 'ปิตตะร่วมเสมหะ (ถ่ายเหลวร่วมระคายเคืองกระเพาะ)',
         tastes: 'ฝาด (แทนนินจากกล้วยน้ำว้าดิบ)',
@@ -2149,7 +2284,7 @@
 
       // 7. VERTIGO
       {
-        id: 'VER-01', syndrome: 'vertigo', name: 'ยาหอมเทพจิตร',
+        id: 'VER-01', tasteLevel: 6, syndrome: 'vertigo', name: 'ยาหอมเทพจิตร',
         primaryDosha: ['vata', 'pitta'], wind: 'ลมกองละเอียด',
         somutthanText: 'วาตะกองละเอียดร่วมปิตตะ (วิงเวียน หน้ามืด ใจสั่น)',
         tastes: 'หอมเย็น สุขุม (เกสรทั้ง 5 พิกัดโกฐ พิกัดเทียน ผิวมะกรูด)',
@@ -2163,7 +2298,7 @@
         flags: ['warfarin']
       },
       {
-        id: 'VER-02', syndrome: 'vertigo', name: 'ยาหอมนวโกฐ',
+        id: 'VER-02', tasteLevel: 4, syndrome: 'vertigo', name: 'ยาหอมนวโกฐ',
         primaryDosha: ['vata', 'semha'], wind: 'ลมกองหยาบและละเอียด',
         somutthanText: 'วาตะร่วมเสมหะ (คลื่นไส้อาเจียน จุกแน่น ลมปลายไข้)',
         tastes: 'หอมสุขุม เผ็ดร้อนเล็กน้อย (โกฐทั้ง 9 เทียนทั้ง 9)',
@@ -2177,7 +2312,7 @@
         flags: ['preg', 'warfarin']
       },
       {
-        id: 'VER-03', syndrome: 'vertigo', name: 'ยาหอมอินทจักร์',
+        id: 'VER-03', tasteLevel: 4, syndrome: 'vertigo', name: 'ยาหอมอินทจักร์',
         primaryDosha: ['vata'], wind: 'ลมกองหยาบ',
         somutthanText: 'วาตะกำเริบ (ลมตีขึ้นเบื้องสูง คลื่นไส้ หน้ามืด)',
         tastes: 'หอมเผ็ดร้อน ขมเล็กน้อย (สะค้าน รากช้าพลู ดีปลี โกฐ เทียน)',
@@ -2193,7 +2328,7 @@
 
       // 8. INSOMNIA
       {
-        id: 'INS-01', syndrome: 'insomnia', name: 'ยาศุขไสยาศน์',
+        id: 'INS-01', tasteLevel: 4, syndrome: 'insomnia', name: 'ยาศุขไสยาศน์',
         primaryDosha: ['vata'], wind: 'ลมกองละเอียดและหยาบ',
         somutthanText: 'วาตะกำเริบ (นอนไม่หลับ กระสับกระส่าย เบื่ออาหาร)',
         tastes: 'เผ็ดร้อน หอมสุขุม เมาเบื่อ (ใบกัญชา พริกไทย ดีปลี ขิง สะเดา)',
@@ -2207,7 +2342,7 @@
         flags: ['preg', 'ht']
       },
       {
-        id: 'INS-02', syndrome: 'insomnia', name: 'ยาขี้เหล็ก / ยาหอมเทพจิตร (กลุ่มปลอดภัยสูง)',
+        id: 'INS-02', tasteLevel: 8, syndrome: 'insomnia', name: 'ยาขี้เหล็ก / ยาหอมเทพจิตร (กลุ่มปลอดภัยสูง)',
         primaryDosha: ['pitta', 'vata'], wind: 'ลมกองละเอียด',
         somutthanText: 'ปิตตะร่วมวาตะ (นอนไม่หลับ ใจหวิว ร้อนในจิตใจ)',
         tastes: 'ขม เย็น หอมสุขุม (ใบอ่อนและดอกขี้เหล็ก / เกสรดอกไม้)',
@@ -2223,7 +2358,7 @@
 
       // 9. SKIN
       {
-        id: 'SKN-01', syndrome: 'skin', name: 'ยาเขียวหอม (รับประทานแก้ผื่นร้อน/ลมพิษ)',
+        id: 'SKN-01', tasteLevel: 6, syndrome: 'skin', name: 'ยาเขียวหอม (รับประทานแก้ผื่นร้อน/ลมพิษ)',
         primaryDosha: ['pitta'], wind: 'ลมกองละเอียด',
         somutthanText: 'ปิตตะกำเริบ (ผื่นคัน ลมพิษ ผื่นร้อนจากภายใน)',
         tastes: 'จืด ขม หอมเย็น (ใบพิมเสน ใบย่านาง ใบหมากผู้หมากเมีย)',
@@ -2237,7 +2372,7 @@
         flags: []
       },
       {
-        id: 'SKN-02', syndrome: 'skin', name: 'ครีมพญายอ / คาลาไมน์พญายอ (ใช้ภายนอก)',
+        id: 'SKN-02', tasteLevel: 9, syndrome: 'skin', name: 'ครีมพญายอ / คาลาไมน์พญายอ (ใช้ภายนอก)',
         primaryDosha: ['pitta', 'semha'], wind: 'ไม่มีลมแทรก',
         somutthanText: 'ปิตตะเฉพาะที่ (ผื่นแดงอักเสบ แมลงกัดต่อย เริม/งูสวัด)',
         tastes: 'จืด เย็น (ใบเสลดพังพอนตัวเมีย)',
@@ -2253,7 +2388,7 @@
 
       // 10. HEMORRHOIDS
       {
-        id: 'HEM-01', syndrome: 'hemorrhoid', name: 'ยาเพชรสังฆาต',
+        id: 'HEM-01', tasteLevel: 6, syndrome: 'hemorrhoid', name: 'ยาเพชรสังฆาต',
         primaryDosha: ['vata', 'pitta'], wind: 'ลมกองหยาบ',
         somutthanText: 'วาตะร่วมปิตตะ (ริดสีดวงทวารหนัก บวมอักเสบ)',
         tastes: 'เฝื่อน ขม เย็น (เถาเพชรสังฆาต)',
@@ -2267,7 +2402,7 @@
         flags: ['preg', 'gi']
       },
       {
-        id: 'HEM-02', syndrome: 'hemorrhoid', name: 'ยาริดสีดวงมหากาฬ',
+        id: 'HEM-02', tasteLevel: 4, syndrome: 'hemorrhoid', name: 'ยาริดสีดวงมหากาฬ',
         primaryDosha: ['vata', 'semha'], wind: 'ลมกองหยาบ',
         somutthanText: 'วาตะร่วมเสมหะ (ริดสีดวงทวารร่วมท้องผูกเรื้อรัง)',
         tastes: 'ขม ฝาด เผ็ดร้อน (โกฐกักกรา โกฐน้ำเต้า มหาหิงคุ์ สมอไทย)',
@@ -2281,6 +2416,110 @@
         flags: ['preg']
       }
     ];
+
+    
+    // =========================================================
+    // 9-LEVEL TASTE POTENCY COLOR SCALE (รสยา 9 รส ระดับ 1–9)
+    // =========================================================
+    const TASTE_9_SCALE = [
+      { lvl: 1, name: 'ร้อน-ร้อน',   short: 'ร้อนจัด',     group: 'ร้อน',  color: '#b91c1c' },
+      { lvl: 2, name: 'ร้อน-สุขุม',  short: 'ร้อนกลาง',    group: 'ร้อน',  color: '#dc2626' },
+      { lvl: 3, name: 'ร้อน-เย็น',   short: 'ค่อนร้อน',    group: 'ร้อน',  color: '#ea580c' },
+      { lvl: 4, name: 'สุขุม-ร้อน',  short: 'กลางค่อนร้อน', group: 'สุขุม', color: '#f59e0b' },
+      { lvl: 5, name: 'สุขุม-สุขุม', short: 'รสกลาง',      group: 'สุขุม', color: '#ca8a04' },
+      { lvl: 6, name: 'สุขุม-เย็น',  short: 'ค่อนเย็น',    group: 'สุขุม', color: '#65a30d' },
+      { lvl: 7, name: 'เย็น-ร้อน',   short: 'เย็นอ่อน',    group: 'เย็น',  color: '#0d9488' },
+      { lvl: 8, name: 'เย็น-สุขุม',  short: 'เย็นกลาง',    group: 'เย็น',  color: '#0284c7' },
+      { lvl: 9, name: 'เย็น-เย็น',   short: 'เย็นจัด',     group: 'เย็น',  color: '#1d4ed8' }
+    ];
+
+    function getTasteLevel(herb) {
+      if (herb.tasteLevel) return herb.tasteLevel;
+      const t = herb.taste9 || '';
+      if (t.includes('ร้อน-ร้อน')) return 1;
+      if (t.includes('ร้อน-สุขุม')) return 2;
+      if (t.includes('ร้อน-เย็น')) return 3;
+      if (t.includes('สุขุม-ร้อน')) return 4;
+      if (t.includes('สุขุม-สุขุม') || t.startsWith('สุขุม (')) return 5;
+      if (t.includes('สุขุม-เย็น')) return 6;
+      if (t.includes('เย็น-ร้อน')) return 7;
+      if (t.includes('เย็น-สุขุม')) return 8;
+      if (t.includes('เย็น-เย็น')) return 9;
+      if (t.startsWith('เย็น')) return 8;
+      return 5;
+    }
+
+    function renderTaste9BarHTML(activeLevel, titleText = 'สเกลสีความแรงรสยา 9 ระดับ') {
+      const info = TASTE_9_SCALE.find(x => x.lvl === activeLevel) || TASTE_9_SCALE[4];
+      const segs = TASTE_9_SCALE.map(s => {
+        const isAct = s.lvl === activeLevel;
+        return `<div class="t9-seg ${isAct ? 'active' : ''}" style="background:${s.color};" title="ระดับ ${s.lvl}: ${s.name} (${s.short})">${s.lvl}</div>`;
+      }).join('');
+      const subLbls = TASTE_9_SCALE.map(s => {
+        const isAct = s.lvl === activeLevel;
+        return `<span class="${isAct ? 'active-lbl' : ''}">${s.name.replace('-', '<br>')}</span>`;
+      }).join('');
+
+      return `
+        <div class="taste9-widget">
+          <div class="taste9-head">
+            <strong>🎨 ${titleText}</strong>
+            <span class="taste9-badge" style="background:${info.color};">
+              ระดับ ${info.lvl}/9 : ${info.name} (${info.short})
+            </span>
+          </div>
+          <div class="taste9-zones">
+            <span style="color:#dc2626;">◄ กลุ่มรสร้อน (1–3)</span>
+            <span style="color:#a16207;">● กลุ่มรสสุขุม (4–6) ●</span>
+            <span style="color:#0284c7;">กลุ่มรสเย็น (7–9) ►</span>
+          </div>
+          <div class="taste9-bar">${segs}</div>
+          <div class="taste9-sublabels">${subLbls}</div>
+        </div>
+      `;
+    }
+
+    function renderTargetZoneBarHTML(targetLevels, descText) {
+      const segs = TASTE_9_SCALE.map(s => {
+        const inZone = targetLevels.includes(s.lvl);
+        return `<div class="t9-seg ${inZone ? 'in-zone' : ''}" style="background:${s.color};" title="ระดับ ${s.lvl}: ${s.name}">${s.lvl}</div>`;
+      }).join('');
+      const subLbls = TASTE_9_SCALE.map(s => {
+        const inZone = targetLevels.includes(s.lvl);
+        return `<span class="${inZone ? 'active-lbl' : ''}">${s.name.replace('-', '<br>')}</span>`;
+      }).join('');
+
+      return `
+        <div class="taste9-widget" style="margin-top:10px;">
+          <div class="taste9-head">
+            <strong>🎯 แถบสีรสยา 9 ระดับที่สอดคล้องกับสมุฏฐานนี้</strong>
+            <span style="font-size:0.78rem;font-weight:700;color:var(--emerald);">${descText}</span>
+          </div>
+          <div class="taste9-zones">
+            <span style="color:#dc2626;">◄ ร้อน (1–3)</span>
+            <span style="color:#a16207;">● สุขุม (4–6) ●</span>
+            <span style="color:#0284c7;">เย็น (7–9) ►</span>
+          </div>
+          <div class="taste9-bar" style="padding-top:6px;">${segs}</div>
+          <div class="taste9-sublabels">${subLbls}</div>
+        </div>
+      `;
+    }
+
+    function renderTaste9LegendHTML() {
+      const chips = TASTE_9_SCALE.map(s => `
+        <div class="taste9-legend-chip">
+          <span class="t9-swatch" style="background:${s.color};">${s.lvl}</span>
+          <span><strong>${s.name}</strong> (${s.short})</span>
+        </div>
+      `).join('');
+      return `
+        <div class="taste9-legend-box">
+          <div style="font-size:0.84rem;font-weight:700;color:var(--navy);">เกณฑ์แถบสีความแรงรสยา 9 รส (จากรสร้อนจัด 1 → รสกลาง 5 → รสเย็นจัด 9)</div>
+          <div class="taste9-legend-grid">${chips}</div>
+        </div>
+      `;
+    }
 
     // Dynamic Krasai Ya adjustment based on detected pulse dominant dosha
     function getTailoredKrasaiYa(herb, vata, pitta, semha) {
@@ -2449,20 +2688,20 @@
         lbls.innerHTML = `
           <text x="18" y="84" fill="#0f294a" font-size="11" font-weight="700">ด้านหัวแม่มือ</text>
           <text x="18" y="97" fill="#64748b" font-size="10">(ข้อมือขวา)</text>
-          <line x1="120" y1="194" x2="174" y2="194" stroke="#0284c7" stroke-width="1.5"/>
-          <rect x="174" y="179" width="94" height="30" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
-          <text x="221" y="192" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">1. นิ้วชี้ (วาตะ)</text>
-          <text x="221" y="204" text-anchor="middle" fill="#0284c7" font-size="9.5">ธาตุลม • ชิดข้อมือ</text>
+          <line x1="120" y1="194" x2="174" y2="194" stroke="#16a34a" stroke-width="1.5"/>
+          <rect x="174" y="179" width="94" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+          <text x="221" y="192" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">1. นิ้วชี้ (วาตะ)</text>
+          <text x="221" y="204" text-anchor="middle" fill="#16a34a" font-size="9.5">ธาตุลม • ชิดข้อมือ</text>
 
           <line x1="120" y1="236" x2="174" y2="236" stroke="#dc2626" stroke-width="1.5"/>
           <rect x="174" y="221" width="94" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
           <text x="221" y="234" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">2. นิ้วกลาง (ปิตตะ)</text>
           <text x="221" y="246" text-anchor="middle" fill="#dc2626" font-size="9.5">ธาตุไฟ • ตำแหน่งกลาง</text>
 
-          <line x1="120" y1="278" x2="174" y2="278" stroke="#059669" stroke-width="1.5"/>
-          <rect x="174" y="263" width="94" height="30" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/>
-          <text x="221" y="276" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700">3. นิ้วนาง (เสมหะ)</text>
-          <text x="221" y="288" text-anchor="middle" fill="#059669" font-size="9.5">ธาตุน้ำ • ทางข้อศอก</text>
+          <line x1="120" y1="278" x2="174" y2="278" stroke="#2563eb" stroke-width="1.5"/>
+          <rect x="174" y="263" width="94" height="30" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="221" y="276" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="700">3. นิ้วนาง (เสมหะ)</text>
+          <text x="221" y="288" text-anchor="middle" fill="#2563eb" font-size="9.5">ธาตุน้ำ • ทางข้อศอก</text>
         `;
         inst.textContent = 'คลิกที่จุดวงกลม 1, 2 หรือ 3 บนแนวชีพจรข้อมือขวา (ด้านนิ้วหัวแม่มือ)';
       } else {
@@ -2470,20 +2709,20 @@
         lbls.innerHTML = `
           <text x="205" y="84" fill="#0f294a" font-size="11" font-weight="700">ด้านหัวแม่มือ</text>
           <text x="205" y="97" fill="#64748b" font-size="10">(ข้อมือซ้าย)</text>
-          <line x1="160" y1="194" x2="106" y2="194" stroke="#0284c7" stroke-width="1.5"/>
-          <rect x="12" y="179" width="94" height="30" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
-          <text x="59" y="192" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">1. นิ้วชี้ (วาตะ)</text>
-          <text x="59" y="204" text-anchor="middle" fill="#0284c7" font-size="9.5">ธาตุลม • ชิดข้อมือ</text>
+          <line x1="160" y1="194" x2="106" y2="194" stroke="#16a34a" stroke-width="1.5"/>
+          <rect x="12" y="179" width="94" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+          <text x="59" y="192" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">1. นิ้วชี้ (วาตะ)</text>
+          <text x="59" y="204" text-anchor="middle" fill="#16a34a" font-size="9.5">ธาตุลม • ชิดข้อมือ</text>
 
           <line x1="160" y1="236" x2="106" y2="236" stroke="#dc2626" stroke-width="1.5"/>
           <rect x="12" y="221" width="94" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
           <text x="59" y="234" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">2. นิ้วกลาง (ปิตตะ)</text>
           <text x="59" y="246" text-anchor="middle" fill="#dc2626" font-size="9.5">ธาตุไฟ • ตำแหน่งกลาง</text>
 
-          <line x1="160" y1="278" x2="106" y2="278" stroke="#059669" stroke-width="1.5"/>
-          <rect x="12" y="263" width="94" height="30" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/>
-          <text x="59" y="276" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700">3. นิ้วนาง (เสมหะ)</text>
-          <text x="59" y="288" text-anchor="middle" fill="#059669" font-size="9.5">ธาตุน้ำ • ทางข้อศอก</text>
+          <line x1="160" y1="278" x2="106" y2="278" stroke="#2563eb" stroke-width="1.5"/>
+          <rect x="12" y="263" width="94" height="30" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="59" y="276" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="700">3. นิ้วนาง (เสมหะ)</text>
+          <text x="59" y="288" text-anchor="middle" fill="#2563eb" font-size="9.5">ธาตุน้ำ • ทางข้อศอก</text>
         `;
         inst.textContent = 'คลิกที่จุดวงกลม 1, 2 หรือ 3 บนแนวชีพจรข้อมือซ้าย (ด้านนิ้วหัวแม่มือ)';
       }
@@ -2815,6 +3054,16 @@
           <div class="bar-label"><span>จุดที่ 3 นิ้วนาง : เสมหะ (น้ำ)</span><span>${levelNames[semha]}</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:${pct(semha)}%;background:var(--semha);"></div></div>
         </div>
+        ${renderTargetZoneBarHTML(
+          (vata >= 2 && pitta < 2) ? [1, 2, 3, 4] :
+          (pitta >= 2 && vata < 2) ? [6, 7, 8, 9] :
+          (semha >= 2 && pitta < 2 && vata < 2) ? [3, 4, 5, 6] :
+          [4, 5, 6],
+          (vata >= 2 && pitta < 2) ? 'แนะนำโซนรสร้อน–สุขุมร้อน (แถบสี 1–4)' :
+          (pitta >= 2 && vata < 2) ? 'แนะนำโซนรสสุขุมเย็น–เย็นจัด (แถบสี 6–9)' :
+          (semha >= 2 && pitta < 2 && vata < 2) ? 'แนะนำโซนรสสุขุม–สุขุมร้อน (แถบสี 3–6)' :
+          'แนะนำโซนรสสุขุมปรับสมดุล (แถบสี 4–6)'
+        )}
       `;
 
       const syn = document.getElementById('syndrome-select').value;
@@ -2868,6 +3117,7 @@
             <div><strong>รสยา 9 รส:</strong> ${h.taste9}</div>
             <div><strong>กาล 3 / เวลาให้ยา:</strong> ${h.kal3}</div>
             <div><strong>ธาตุ 4 ที่เหมาะสม:</strong> ${h.element4}</div>
+            ${renderTaste9BarHTML(getTasteLevel(h), 'แถบสีความแรงรสยา 9 ระดับของตำรับนี้')}
             <div class="krasai-highlight"><strong>💧 น้ำกระสายยาแนะนำ (ยักกระสายยา):</strong> ${h.tailoredKrasai}</div>
             <div class="dosage-highlight"><strong>💊 ขนาดและวิธีใช้มาตรฐาน (บัญชียาหลักแห่งชาติ):</strong> ${h.dosage}</div>
             <div style="grid-column: 1 / -1;"><strong>ยาประกอบแนะนำ:</strong> ${h.adjunct}</div>
@@ -2897,7 +3147,7 @@ O: ตรวจชีพจรตรีธาตุ 3 จุดบน${handSide 
    - จุดที่ 3 นิ้วนาง (เสมหะ): ${levelNames[semha]} [${pt2Traits}]
    - บริบท: ${kalText} | ธาตุเจ้าเรือน: ${elementText}
 A: สมุฏฐานวินิจฉัย: ${patternType} — ${dominantText} (ประธานรสยา: ${mainTaste})${crossLine}
-P: 1. พิจารณาจ่ายตำรับยาหลัก: ${topHerb.name}
+P: 1. พิจารณาจ่ายตำรับยาหลัก: ${topHerb.name} [รสยา 9 รส ระดับ ${getTasteLevel(topHerb)}/9: ${topHerb.taste9}]
       - ขนาดและวิธีใช้: ${topHerb.dosage}
       - น้ำกระสายยา: ${topHerb.tailoredKrasai}
    2. ตำรับยาทางเลือก/ยาประกอบ: ${altHerb} / ${topHerb.adjunct}
@@ -2926,6 +3176,8 @@ P: 1. พิจารณาจ่ายตำรับยาหลัก: ${topH
     }
 
     function renderCatalog() {
+      const legEl = document.getElementById('catalog-taste9-legend');
+      if (legEl && !legEl.innerHTML) legEl.innerHTML = renderTaste9LegendHTML();
       const filterSyn = document.getElementById('catalog-filter').value;
       const query = document.getElementById('catalog-search').value.trim().toLowerCase();
       const container = document.getElementById('catalog-list');
@@ -2958,6 +3210,7 @@ P: 1. พิจารณาจ่ายตำรับยาหลัก: ${topH
             <div><strong>รสยา 9 รส:</strong> ${h.taste9}</div>
             <div><strong>กาล 3 / เวลาให้ยา:</strong> ${h.kal3}</div>
             <div><strong>ธาตุ 4:</strong> ${h.element4}</div>
+            ${renderTaste9BarHTML(getTasteLevel(h), 'แถบสีความแรงรสยา 9 ระดับ')}
             ${isUnlocked ? `
               <div class="krasai-highlight"><strong>💧 น้ำกระสายยา:</strong> ${h.krasaiYa}</div>
               <div class="dosage-highlight"><strong>💊 ขนาดและวิธีใช้:</strong> ${h.dosage}</div>
