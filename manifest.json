@@ -1,0 +1,32 @@
+{
+  "name": "PK-TD-Matrix ระบบวิเคราะห์สมุฏฐานด้วยชีพจรตรีธาตุ",
+  "short_name": "PK-TD-Matrix",
+  "description": "ระบบสนับสนุนการตัดสินใจทางคลินิกด้วยชีพจรตรีธาตุ 3 จุดบนข้อมือ 10 กลุ่มอาการ พร้อมน้ำกระสายยาและกราฟคลื่นชีพจร พัฒนาโดย นายศาสตรา คำมุลตรี แพทย์แผนไทยปฏิบัติการ โรงพยาบาลพังโคน จังหวัดสกลนคร",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f294a",
+  "theme_color": "#0f294a",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

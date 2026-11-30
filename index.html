@@ -1,0 +1,3012 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f294a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PK-TD-Matrix" />
+  <title>PK-TD-Matrix v4.0 | ระบบวิเคราะห์สมุฏฐานด้วยชีพจรตรีธาตุ 10 กลุ่มอาการ</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f294a;
+      --navy-light: #1b4375;
+      --emerald: #14533c;
+      --emerald-light: #1e7857;
+      --gold: #c59b27;
+      --gold-soft: #fdf8ea;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --vata: #0284c7;
+      --vata-bg: #e0f2fe;
+      --pitta: #dc2626;
+      --pitta-bg: #fee2e2;
+      --semha: #059669;
+      --semha-bg: #d1fae5;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Sarabun', 'Noto Sans Thai', 'Tahoma', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--emerald) 100%);
+      color: #fff;
+      padding: 13px 14px 15px;
+      border-bottom: 4px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(15, 41, 74, 0.22);
+    }
+    .header-top {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+      background: var(--navy);
+    }
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge-gold {
+      background: var(--gold);
+      color: #0f294a;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      opacity: 0.94;
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+    .header-btn-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn-reset-top {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-auth-pill {
+      border: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-auth-pill.locked {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+    .btn-auth-pill.unlocked {
+      background: #10b981;
+      color: #ffffff;
+    }
+    .offline-status {
+      font-size: 0.67rem;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #a7f3d0;
+    }
+
+    /* Mode Status Strip */
+    .mode-banner {
+      max-width: 920px;
+      margin: 9px auto 0;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .mode-banner.guest {
+      background: rgba(254, 243, 199, 0.95);
+      color: #78350f;
+      border: 1px solid #f59e0b;
+    }
+    .mode-banner.pro {
+      background: rgba(209, 250, 229, 0.95);
+      color: #064e3b;
+      border: 1px solid #10b981;
+    }
+    .btn-banner-action {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Install Banner */
+    .install-bar {
+      max-width: 920px;
+      margin: 8px auto 0;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(197, 155, 39, 0.7);
+      border-radius: 10px;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+    .btn-install {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Stepper */
+    .stepper {
+      max-width: 920px;
+      margin: 10px auto 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .step-pill {
+      background: rgba(255,255,255,0.14);
+      border-radius: 8px;
+      padding: 6px 3px;
+      text-align: center;
+      font-size: 0.71rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+    .step-pill.active {
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+    .step-pill.done {
+      background: rgba(197, 155, 39, 0.36);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+
+    .main-nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .nav-tab-btn {
+      padding: 10px 6px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .nav-tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 3px 10px rgba(15, 41, 74, 0.16);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.05);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .step-num {
+      background: var(--navy);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+    .card-desc {
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    /* Red Flag Checklist */
+    .redflag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+      background: #fff;
+      font-size: 0.88rem;
+    }
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--danger);
+      flex-shrink: 0;
+    }
+    .check-item.checked-danger {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 600;
+    }
+    .check-item.checked-warn {
+      border-color: var(--warning);
+      background: var(--warning-bg);
+      color: var(--warning);
+      font-weight: 600;
+    }
+    .check-item.checked-warn input { accent-color: var(--warning); }
+
+    .redflag-alert-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: var(--danger-bg);
+      border: 2px solid var(--danger);
+      border-radius: 12px;
+      color: var(--danger);
+      font-size: 0.9rem;
+    }
+    .redflag-alert-box.show { display: block; }
+
+    /* =========================================================
+       INTERACTIVE RIGHT WRIST 3-POINT PALPATION INTERFACE
+       ========================================================= */
+    .wrist-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 750px) {
+      .wrist-stage {
+        grid-template-columns: 325px 1fr;
+        align-items: start;
+      }
+    }
+
+    .wrist-canvas-card {
+      background: linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .wrist-hand-toggle {
+      display: inline-flex;
+      background: #dbeafe;
+      border-radius: 999px;
+      padding: 3px;
+      margin-bottom: 8px;
+    }
+    .hand-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .hand-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .wrist-svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .pulse-hotspot { cursor: pointer; transition: transform 0.2s ease; }
+    .pulse-hotspot:hover { opacity: 0.92; }
+
+    @keyframes pulseBeatSlow {
+      0%, 100% { r: 17; opacity: 0.45; }
+      50% { r: 24; opacity: 0.12; }
+    }
+    @keyframes pulseBeatNormal {
+      0%, 100% { r: 17; opacity: 0.55; }
+      50% { r: 26; opacity: 0.12; }
+    }
+    @keyframes pulseBeatFast {
+      0%, 100% { r: 17; opacity: 0.75; }
+      50% { r: 29; opacity: 0.15; }
+    }
+    .ring-slow { animation: pulseBeatSlow 1.6s infinite ease-in-out; }
+    .ring-normal { animation: pulseBeatNormal 1.0s infinite ease-in-out; }
+    .ring-fast { animation: pulseBeatFast 0.55s infinite ease-in-out; }
+
+    /* Live 3-Channel Pulse Waveform Box */
+    .waveform-card {
+      margin-top: 12px;
+      background: #0b192c;
+      border-radius: 12px;
+      padding: 10px 10px 8px;
+      border: 1.5px solid #1e3a5f;
+      text-align: left;
+      color: #e2e8f0;
+    }
+    .waveform-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #fde047;
+    }
+    canvas#pulse-wave-canvas {
+      width: 100%;
+      height: 156px;
+      display: block;
+      border-radius: 8px;
+      background: #07111e;
+    }
+
+    /* Point Sequence Pills */
+    .point-seq-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .seq-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .seq-btn .seq-top {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .seq-btn .seq-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+    .seq-btn .seq-status {
+      font-size: 0.71rem;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .seq-btn.active-vata { border-color: var(--vata); background: var(--vata-bg); }
+    .seq-btn.active-pitta { border-color: var(--pitta); background: var(--pitta-bg); }
+    .seq-btn.active-semha { border-color: var(--semha); background: var(--semha-bg); }
+
+    /* Palpation Detail Panel */
+    .palpation-panel {
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      padding: 14px;
+      background: #ffffff;
+    }
+    .palpation-panel.theme-vata { border-color: var(--vata); }
+    .palpation-panel.theme-pitta { border-color: var(--pitta); }
+    .palpation-panel.theme-semha { border-color: var(--semha); }
+
+    .panel-point-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .panel-point-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+    .anatomical-hint {
+      font-size: 0.76rem;
+      background: #f1f5f9;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .trait-group-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 10px 0 6px;
+    }
+    .trait-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 6px;
+    }
+    .trait-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.84rem;
+      transition: 0.15s;
+    }
+    .trait-chip input {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .trait-chip.selected-vata {
+      border-color: var(--vata);
+      background: var(--vata-bg);
+      color: #0369a1;
+      font-weight: 600;
+    }
+    .trait-chip.selected-pitta {
+      border-color: var(--pitta);
+      background: var(--pitta-bg);
+      color: #991b1b;
+      font-weight: 600;
+    }
+    .trait-chip.selected-semha {
+      border-color: var(--semha);
+      background: var(--semha-bg);
+      color: #065f46;
+      font-weight: 600;
+    }
+    .trait-chip.selected-neutral {
+      border-color: var(--navy);
+      background: #e2e8f0;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .lvl-btn {
+      padding: 8px 4px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .lvl-btn.active-vata { background: var(--vata); color: #fff; border-color: var(--vata); }
+    .lvl-btn.active-pitta { background: var(--pitta); color: #fff; border-color: var(--pitta); }
+    .lvl-btn.active-semha { background: var(--semha); color: #fff; border-color: var(--semha); }
+
+    .point-nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .btn-next-point {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    .three-points-summary {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+    .three-points-summary div { margin-bottom: 4px; }
+    .three-points-summary div:last-child { margin-bottom: 0; }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    label.field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    select, input[type="text"], input[type="password"], input[type="time"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .info-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .info-pill {
+      background: var(--gold-soft);
+      border: 1px solid #e7d192;
+      color: #6b4e08;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--navy) 100%);
+      color: #fff;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(20, 83, 60, 0.25);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-copy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Locked Analysis Wall Card */
+    .lock-wall-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 20px 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .lock-wall-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #78350f;
+      margin: 6px 0;
+    }
+    .lock-wall-desc {
+      font-size: 0.88rem;
+      color: #92400e;
+      max-width: 560px;
+      margin: 0 auto 14px;
+    }
+    .lock-input-group {
+      max-width: 360px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+    .btn-unlock-submit {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Result Matrix & Bars */
+    .matrix-summary {
+      background: linear-gradient(135deg, #f8fbff 0%, #f1f8f5 100%);
+      border: 1.5px solid #bfd7ce;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+    .somutthan-tag {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--gold);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+    .bar-row { margin: 8px 0; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Herb Cards */
+    .herb-card {
+      border: 2px solid var(--emerald);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .herb-card.alt { border: 1.5px solid var(--border); }
+    .rank-badge {
+      background: var(--emerald);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .herb-card.alt .rank-badge { background: var(--muted); }
+    .herb-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+    .herb-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      font-size: 0.85rem;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .krasai-highlight {
+      grid-column: 1 / -1;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #064e3b;
+    }
+    .dosage-highlight {
+      grid-column: 1 / -1;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #1e3a8a;
+    }
+    .safety-box {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      background: #fffbeb;
+      border-left: 4px solid var(--warning);
+      color: #78350f;
+    }
+    .safety-box.contraindicated {
+      background: var(--danger-bg);
+      border-left-color: var(--danger);
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    textarea.soap-box {
+      width: 100%;
+      min-height: 230px;
+      font-family: 'Sarabun', 'Noto Sans Thai', 'Tahoma', sans-serif;
+      font-size: 0.88rem;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* History list */
+    .history-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Password Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 41, 74, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      border-top: 5px solid var(--gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .dev-credit-card {
+      background: linear-gradient(135deg, #0f294a 0%, #163b69 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 18px;
+      border-left: 5px solid var(--gold);
+      font-size: 0.84rem;
+    }
+    .dev-credit-card strong {
+      color: #fde047;
+      font-size: 0.92rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 250;
+    }
+    .toast.show { opacity: 1; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-wrap">
+        <img src="./icon-192.png" alt="PK-TD-Matrix Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-title">
+            PK-TD-Matrix <span class="badge-gold">v4.0 Pro</span>
+          </div>
+          <div class="brand-sub">พัฒนาโดย นายศาสตรา คำมุลตรี แพทย์แผนไทยปฏิบัติการ โรงพยาบาลพังโคน จังหวัดสกลนคร</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="header-btn-row">
+          <button type="button" class="btn-auth-pill locked" id="header-auth-btn" onclick="handleHeaderAuthClick()">
+            🔒 โหมดทดลอง
+          </button>
+          <button type="button" class="btn-reset-top" onclick="resetAll()">เริ่มใหม่</button>
+        </div>
+        <span class="offline-status" id="sw-status">กำลังเตรียมโหมด Offline...</span>
+      </div>
+    </div>
+
+    <!-- Mode Status Banner -->
+    <div class="mode-banner guest" id="mode-banner">
+      <span id="mode-banner-text"><strong>โหมดทดลอง (Guest):</strong> วางนิ้วติ๊กชีพจร 3 จุดและดูคลื่นได้ แต่ล็อกผลวิเคราะห์ตำรับยา</span>
+      <button type="button" class="btn-banner-action" id="mode-banner-btn" onclick="openPasswordModal()">ใส่รหัสปลดล็อก</button>
+    </div>
+
+    <div class="install-bar hidden" id="install-bar">
+      <span>ติดตั้งแอป <strong>PK-TD-Matrix</strong> ลงหน้าจอมือถือเพื่อใช้งาน Offline ได้ทันที</span>
+      <button type="button" class="btn-install" onclick="triggerInstall()">ติดตั้งแอป</button>
+    </div>
+
+    <div class="stepper" id="stepper-bar">
+      <div class="step-pill active" id="pill-1" onclick="scrollToCard('sec-1')">1. คัดกรอง</div>
+      <div class="step-pill" id="pill-2" onclick="scrollToCard('sec-2')">2. วางนิ้ว 3 จุด</div>
+      <div class="step-pill" id="pill-3" onclick="scrollToCard('sec-3')">3. 10 กลุ่มอาการ</div>
+      <div class="step-pill" id="pill-4" onclick="scrollToCard('sec-4')">4. ผลวิเคราะห์</div>
+      <div class="step-pill" id="pill-5" onclick="scrollToCard('sec-5')">5. บันทึก HOSxP</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="main-nav-tabs">
+      <button type="button" class="nav-tab-btn active" id="nav-clinic" onclick="switchMainView('clinic')">ตรวจชีพจร 3 จุด & วิเคราะห์โรค</button>
+      <button type="button" class="nav-tab-btn" id="nav-catalog" onclick="switchMainView('catalog')">คลังยา 10 กลุ่มอาการ (33 ตำรับ)</button>
+      <button type="button" class="nav-tab-btn" id="nav-history" onclick="switchMainView('history')">ประวัติเคสวันนี้ (<span id="hist-count">0</span>)</button>
+    </div>
+
+    <!-- VIEW 1: CLINICAL DECISION SUPPORT SYSTEM -->
+    <div id="view-clinic">
+
+      <!-- STEP 1: RED FLAG SCREENING -->
+      <section class="card" id="sec-1">
+        <div class="card-header">
+          <span class="step-num">1</span>
+          <div>
+            <h2 class="card-title">คัดกรองอาการอันตราย (Red Flag Screening)</h2>
+            <p class="card-desc">ตรวจสอบสัญญาณอันตรายทุกครั้งก่อนเริ่มวางนิ้วจับชีพจรและจ่ายยาสมุนไพร</p>
+          </div>
+        </div>
+
+        <div class="redflag-grid" id="redflag-list">
+          <label class="check-item"><input type="checkbox" value="ไข้สูง > 38.5°C" onchange="checkRedFlags()"> ไข้สูง &gt; 38.5°C</label>
+          <label class="check-item"><input type="checkbox" value="หอบเหนื่อย / หายใจลำบาก" onchange="checkRedFlags()"> หอบเหนื่อย / หายใจลำบาก</label>
+          <label class="check-item"><input type="checkbox" value="เจ็บหน้าอกรุนแรง" onchange="checkRedFlags()"> เจ็บหน้าอกรุนแรง</label>
+          <label class="check-item"><input type="checkbox" value="ถ่ายมูกเลือด / อาเจียนเป็นเลือด" onchange="checkRedFlags()"> ถ่ายมูกเลือด / อาเจียนเป็นเลือด</label>
+          <label class="check-item"><input type="checkbox" value="ปวดท้องรุนแรง / กดเจ็บมาก" onchange="checkRedFlags()"> ปวดท้องรุนแรง / กดเจ็บมาก</label>
+          <label class="check-item"><input type="checkbox" value="ปัสสาวะน้อย / บวมน้ำมาก" onchange="checkRedFlags()"> ปัสสาวะน้อย / บวมน้ำมาก</label>
+          <label class="check-item"><input type="checkbox" value="อ่อนแรงครึ่งซีกเฉียบพลัน" onchange="checkRedFlags()"> อ่อนแรงครึ่งซีกเฉียบพลัน</label>
+          <label class="check-item"><input type="checkbox" value="ซึม / ชัก / คอแข็ง" onchange="checkRedFlags()"> ซึม / ชัก / คอแข็ง</label>
+        </div>
+
+        <div class="redflag-alert-box" id="redflag-alert">
+          <strong>พบอาการอันตราย (Red Flag)!</strong><br>
+          ให้ระงับการสั่งจ่ายยาสมุนไพร และส่งต่อแพทย์แผนปัจจุบันเพื่อประเมินรักษาฉุกเฉินทันที
+        </div>
+      </section>
+
+      <!-- STEP 2: INTERACTIVE RIGHT-WRIST 3-POINT PALPATION + LIVE WAVEFORM -->
+      <section class="card" id="sec-2">
+        <div class="card-header">
+          <span class="step-num">2</span>
+          <div>
+            <h2 class="card-title">วางนิ้ว 3 จุดบนข้อมือ — คลิกทีละจุดเพื่อติ๊กลักษณะที่จับได้จริง</h2>
+            <p class="card-desc">เรียงลำดับตามตำแหน่งวางนิ้ว: จุดที่ 1 นิ้วชี้ (วาตะ) → จุดที่ 2 นิ้วกลาง (ปิตตะ) → จุดที่ 3 นิ้วนาง (เสมหะ)</p>
+          </div>
+        </div>
+
+        <!-- Sequence Step Bar -->
+        <div class="point-seq-bar">
+          <button type="button" class="seq-btn active-vata" id="seq-btn-0" onclick="selectPulsePoint(0)">
+            <div class="seq-top"><span>จุดที่ 1 (ชิดข้อมือ)</span><span id="seq-check-0">● กำลังตรวจ</span></div>
+            <div class="seq-name" style="color:var(--vata);">นิ้วชี้ : วาตะ (ลม)</div>
+            <div class="seq-status" id="seq-lbl-0">ระดับ: ปกติ (0 ลักษณะ)</div>
+          </button>
+          <button type="button" class="seq-btn" id="seq-btn-1" onclick="selectPulsePoint(1)">
+            <div class="seq-top"><span>จุดที่ 2 (ตำแหน่งกลาง)</span><span id="seq-check-1">○ รอติ๊ก</span></div>
+            <div class="seq-name" style="color:var(--pitta);">นิ้วกลาง : ปิตตะ (ไฟ)</div>
+            <div class="seq-status" id="seq-lbl-1">ระดับ: ปกติ (0 ลักษณะ)</div>
+          </button>
+          <button type="button" class="seq-btn" id="seq-btn-2" onclick="selectPulsePoint(2)">
+            <div class="seq-top"><span>จุดที่ 3 (ทางข้อศอก)</span><span id="seq-check-2">○ รอติ๊ก</span></div>
+            <div class="seq-name" style="color:var(--semha);">นิ้วนาง : เสมหะ (น้ำ)</div>
+            <div class="seq-status" id="seq-lbl-2">ระดับ: ปกติ (0 ลักษณะ)</div>
+          </button>
+        </div>
+
+        <div class="wrist-stage">
+          <!-- LEFT: INTERACTIVE RIGHT WRIST SVG + LIVE 3-FINGER WAVEFORM -->
+          <div>
+            <div class="wrist-canvas-card">
+              <div class="wrist-hand-toggle">
+                <button type="button" class="hand-btn active" id="btn-hand-right" onclick="setHandSide('right')">ข้อมือขวา (หงายมือ)</button>
+                <button type="button" class="hand-btn" id="btn-hand-left" onclick="setHandSide('left')">ข้อมือซ้าย (หงายมือ)</button>
+              </div>
+              <div style="font-size:0.74rem;color:var(--muted);margin-bottom:6px;" id="wrist-instruction">
+                คลิกที่จุดวงกลม 1, 2 หรือ 3 บนแนวชีพจรข้อมือขวา (ด้านนิ้วหัวแม่มือ)
+              </div>
+
+              <svg class="wrist-svg" id="wrist-svg" viewBox="0 0 280 350" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fde6d2"/>
+                    <stop offset="100%" stop-color="#f3c6a5"/>
+                  </linearGradient>
+                  <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f294a" flood-opacity="0.14"/>
+                  </filter>
+                </defs>
+
+                <rect x="6" y="6" width="268" height="338" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+                <g id="hand-anatomy-group">
+                  <path d="
+                    M 86 155
+                    C 68 148, 42 132, 32 114
+                    C 25 101, 35 90, 47 97
+                    C 60 105, 74 118, 86 125
+                    L 86 58
+                    C 86 46, 102 46, 102 58
+                    L 102 108
+                    L 108 42
+                    C 108 30, 125 30, 125 42
+                    L 125 106
+                    L 132 46
+                    C 132 34, 149 34, 149 46
+                    L 149 110
+                    L 156 64
+                    C 156 53, 172 53, 172 64
+                    L 172 132
+                    C 172 152, 164 166, 158 176
+                    L 164 332
+                    L 84 332
+                    L 86 155 Z"
+                    fill="url(#skinGrad)" stroke="#d49b72" stroke-width="2" filter="url(#softShadow)"/>
+
+                  <path d="M 96 122 Q 126 116 158 128" fill="none" stroke="#d49b72" stroke-width="1.5" opacity="0.7"/>
+                  <path d="M 94 136 Q 124 134 150 148" fill="none" stroke="#d49b72" stroke-width="1.5" opacity="0.7"/>
+                  <path d="M 96 124 Q 112 146 106 166" fill="none" stroke="#d49b72" stroke-width="1.5" opacity="0.7"/>
+
+                  <path d="M 86 174 Q 124 180 160 174" fill="none" stroke="#b97a52" stroke-width="2" stroke-dasharray="4 3"/>
+
+                  <line x1="103" y1="168" x2="103" y2="320" stroke="#ef4444" stroke-width="3.5" stroke-dasharray="6 4" opacity="0.55"/>
+
+                  <g class="pulse-hotspot" id="hotspot-0" onclick="selectPulsePoint(0)">
+                    <circle id="pulse-ring-0" cx="103" cy="194" r="19" fill="#0284c7" class="ring-normal"/>
+                    <circle id="pulse-dot-0" cx="103" cy="194" r="14" fill="#0284c7" stroke="#ffffff" stroke-width="3"/>
+                    <text x="103" y="199" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">1</text>
+                  </g>
+
+                  <g class="pulse-hotspot" id="hotspot-1" onclick="selectPulsePoint(1)">
+                    <circle id="pulse-ring-1" cx="103" cy="236" r="19" fill="#dc2626" class="ring-normal"/>
+                    <circle id="pulse-dot-1" cx="103" cy="236" r="14" fill="#dc2626" stroke="#ffffff" stroke-width="3"/>
+                    <text x="103" y="241" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">2</text>
+                  </g>
+
+                  <g class="pulse-hotspot" id="hotspot-2" onclick="selectPulsePoint(2)">
+                    <circle id="pulse-ring-2" cx="103" cy="278" r="19" fill="#059669" class="ring-normal"/>
+                    <circle id="pulse-dot-2" cx="103" cy="278" r="14" fill="#059669" stroke="#ffffff" stroke-width="3"/>
+                    <text x="103" y="283" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">3</text>
+                  </g>
+                </g>
+
+                <g id="labels-right">
+                  <text x="18" y="84" fill="#0f294a" font-size="11" font-weight="700">ด้านหัวแม่มือ</text>
+                  <text x="18" y="97" fill="#64748b" font-size="10">(ข้อมือขวา)</text>
+
+                  <line x1="120" y1="194" x2="174" y2="194" stroke="#0284c7" stroke-width="1.5"/>
+                  <rect x="174" y="179" width="94" height="30" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+                  <text x="221" y="192" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">1. นิ้วชี้ (วาตะ)</text>
+                  <text x="221" y="204" text-anchor="middle" fill="#0284c7" font-size="9.5">ธาตุลม • ชิดข้อมือ</text>
+
+                  <line x1="120" y1="236" x2="174" y2="236" stroke="#dc2626" stroke-width="1.5"/>
+                  <rect x="174" y="221" width="94" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+                  <text x="221" y="234" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">2. นิ้วกลาง (ปิตตะ)</text>
+                  <text x="221" y="246" text-anchor="middle" fill="#dc2626" font-size="9.5">ธาตุไฟ • ตำแหน่งกลาง</text>
+
+                  <line x1="120" y1="278" x2="174" y2="278" stroke="#059669" stroke-width="1.5"/>
+                  <rect x="174" y="263" width="94" height="30" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/>
+                  <text x="221" y="276" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700">3. นิ้วนาง (เสมหะ)</text>
+                  <text x="221" y="288" text-anchor="middle" fill="#059669" font-size="9.5">ธาตุน้ำ • ทางข้อศอก</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- LIVE 3-CHANNEL PULSE WAVEFORM GRAPH -->
+            <div class="waveform-card">
+              <div class="waveform-header">
+                <span>กราฟจำลองคลื่นพลศาสตร์ชีพจร 3 นิ้ว</span>
+                <span style="font-size:0.68rem;color:#94a3b8;">Real-time Wave</span>
+              </div>
+              <canvas id="pulse-wave-canvas" width="320" height="156"></canvas>
+            </div>
+          </div>
+
+          <!-- RIGHT: TACTILE PALPATION CHECKLIST FOR THE SELECTED POINT -->
+          <div>
+            <div class="palpation-panel theme-vata" id="palpation-panel">
+              <div class="panel-point-header">
+                <div class="panel-point-title" id="panel-title" style="color:var(--vata);">
+                  จุดที่ 1 : นิ้วชี้ — วาตะ (ธาตุลม)
+                </div>
+                <span class="anatomical-hint" id="panel-pos-hint">ตำแหน่ง: ชิดเส้นข้อมือด้านนิ้วหัวแม่มือ</span>
+              </div>
+
+              <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">
+                ติ๊กเลือกลักษณะชีพจรที่สัมผัสได้จริงใต้ปลายนิ้วนี้ (เลือกได้หลายข้อตามที่ตรวจพบจริง):
+              </div>
+
+              <div id="trait-checklist-container"></div>
+
+              <div class="trait-group-title" style="margin-top:12px;">
+                สรุประดับความแรง/ความแปรปรวนของจุดนี้ (คำนวณอัตโนมัติจากที่ติ๊ก หรือกดปรับเอง):
+              </div>
+              <div class="level-grid" id="point-level-buttons">
+                <button type="button" class="lvl-btn" onclick="setPointLevel(0)">หย่อน</button>
+                <button type="button" class="lvl-btn active-vata" onclick="setPointLevel(1)">ปกติ</button>
+                <button type="button" class="lvl-btn" onclick="setPointLevel(2)">กำเริบปานกลาง</button>
+                <button type="button" class="lvl-btn" onclick="setPointLevel(3)">กำเริบเด่น</button>
+              </div>
+
+              <div class="point-nav-actions">
+                <span style="font-size:0.78rem;color:var(--emerald);font-weight:600;" id="cross-element-hint"></span>
+                <button type="button" class="btn-next-point" id="btn-next-point" onclick="goNextPoint()">
+                  บันทึกจุดที่ 1 → ไปจุดที่ 2 (นิ้วกลาง)
+                </button>
+              </div>
+            </div>
+
+            <div class="three-points-summary" id="three-points-summary">
+              <div style="font-weight:700;color:var(--navy);margin-bottom:5px;">สรุปสิ่งที่สัมผัสได้จริงทั้ง 3 จุดบนข้อมือ:</div>
+              <div id="sum-pt-0">• <strong>จุดที่ 1 (นิ้วชี้ - วาตะ):</strong> ปกติ (ยังไม่ติ๊กลักษณะเฉพาะ)</div>
+              <div id="sum-pt-1">• <strong>จุดที่ 2 (นิ้วกลาง - ปิตตะ):</strong> ปกติ (ยังไม่ติ๊กลักษณะเฉพาะ)</div>
+              <div id="sum-pt-2">• <strong>จุดที่ 3 (นิ้วนาง - เสมหะ):</strong> ปกติ (ยังไม่ติ๊กลักษณะเฉพาะ)</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label class="field-label">ลักษณะลมกอง (ประเมินร่วมจากอาการและชีพจร)</label>
+          <select id="wind-type">
+            <option value="auto">ประเมินอัตโนมัติตามรูปแบบชีพจรและกลุ่มอาการ</option>
+            <option value="coarse">ลมกองหยาบ (ปวดตึงมาก แน่นหน้าอก ท้องอืด เสมหะเหนียว)</option>
+            <option value="fine">ลมกองละเอียด (วิงเวียน อ่อนเพลีย ร้อนใน คอแห้ง ปวดเรื้อรัง)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- STEP 3: 10 SYNDROMES, CONTEXT & SAFETY -->
+      <section class="card" id="sec-3">
+        <div class="card-header">
+          <span class="step-num">3</span>
+          <div>
+            <h2 class="card-title">กลุ่มอาการเป้าหมาย 10 กลุ่มอาการและบริบทผู้ป่วย</h2>
+            <p class="card-desc">นำข้อมูลชีพจรทั้ง 3 จุดมาเชื่อมโยงกับอาการเด่น กาล 3 ธาตุ 4 และความปลอดภัย</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label">เลือกกลุ่มอาการเป้าหมาย (ครบ 10 กลุ่มอาการ)</label>
+            <select id="syndrome-select" onchange="updateSubSymptoms()">
+              <option value="fever">1. กลุ่มอาการไข้ (4 ตำรับ)</option>
+              <option value="cough">2. กลุ่มอาการไอ และหวัดภูมิแพ้ (5 ตำรับ)</option>
+              <option value="pain">3. กลุ่มอาการปวดเมื่อยกล้ามเนื้อและข้อ (5 ตำรับ)</option>
+              <option value="gi">4. กลุ่มอาการระบบทางเดินอาหาร / ท้องอืดเฟ้อ (4 ตำรับ)</option>
+              <option value="constip">5. กลุ่มอาการท้องผูก (3 ตำรับ)</option>
+              <option value="diarrhea">6. กลุ่มอาการท้องเสีย (ไม่ติดเชื้อ) (3 ตำรับ)</option>
+              <option value="vertigo">7. กลุ่มอาการวิงเวียนศีรษะ หน้ามืด โรคลม (3 ตำรับ)</option>
+              <option value="insomnia">8. กลุ่มอาการนอนไม่หลับ (2 ตำรับ)</option>
+              <option value="skin">9. กลุ่มอาการผื่นคัน ลมพิษ ผิวหนัง (2 ตำรับ)</option>
+              <option value="hemorrhoid">10. กลุ่มอาการริดสีดวงทวารหนัก (2 ตำรับ)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">ลักษณะอาการเด่นทางคลินิก</label>
+            <select id="subsymptom-select"></select>
+          </div>
+          <div>
+            <label class="field-label">เวลาที่ตรวจ / รับประทานยา (กาล 3)</label>
+            <input type="time" id="visit-time" onchange="updateContextPills()" />
+          </div>
+          <div>
+            <label class="field-label">เดือนเกิดผู้ป่วย (คำนวณธาตุ 4 เจ้าเรือน)</label>
+            <select id="birth-month" onchange="updateContextPills()">
+              <option value="unknown">-- ไม่ระบุเดือนเกิด --</option>
+              <option value="fire">มกราคม - มีนาคม (ธาตุไฟ)</option>
+              <option value="wind">เมษายน - มิถุนายน (ธาตุลม)</option>
+              <option value="water">กรกฎาคม - กันยายน (ธาตุน้ำ)</option>
+              <option value="earth">ตุลาคม - ธันวาคม (ธาตุดิน)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="info-pill-row" id="context-pills"></div>
+
+        <div style="margin-top:14px;">
+          <label class="field-label">คัดกรองข้อควรระวัง / อันตรกิริยาของยา (Safety Check)</label>
+          <div class="redflag-grid">
+            <label class="check-item"><input type="checkbox" id="safe-warfarin" onchange="toggleWarnStyle(this)"> ใช้ยาละลายลิ่มเลือด (Warfarin / ต้านเกล็ดเลือด)</label>
+            <label class="check-item"><input type="checkbox" id="safe-preg" onchange="toggleWarnStyle(this)"> หญิงตั้งครรภ์ / ให้นมบุตร</label>
+            <label class="check-item"><input type="checkbox" id="safe-gi" onchange="toggleWarnStyle(this)"> โรคกระเพาะอาหาร / กรดไหลย้อน</label>
+            <label class="check-item"><input type="checkbox" id="safe-ht" onchange="toggleWarnStyle(this)"> ความดันโลหิตสูงคุมไม่ได้ / โรคไต / เบาหวาน</label>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <button type="button" class="btn-primary" id="btn-analyze" onclick="runAnalysis()">
+            วิเคราะห์สมุฏฐานและเลือกตำรับยา (Clinical Cut-off Matrix)
+          </button>
+        </div>
+      </section>
+
+      <!-- LOCKED ANALYSIS WALL (Shown when Guest clicks Analyze without password) -->
+      <section class="lock-wall-card hidden" id="sec-locked-wall">
+        <div style="font-size:2rem;">🔒</div>
+        <div class="lock-wall-title">บันทึกข้อมูลชีพจร 3 จุดเรียบร้อยแล้ว — ระบบวิเคราะห์ตำรับยาถูกล็อกไว้</div>
+        <div class="lock-wall-desc">
+          ขณะนี้ท่านใช้งานใน <strong>โหมดทดลอง (Guest Mode)</strong> จึงสามารถทดลองวางนิ้วติ๊กลักษณะชีพจร 3 จุดและดูกราฟคลื่นได้เท่านั้น<br>
+          กรุณากรอกรหัสผ่านบุคลากรการแพทย์แผนไทย เพื่อปลดล็อกผลการวิเคราะห์สมุฏฐาน ตำรับยา น้ำกระสายยา ขนาดยา และบันทึก HOSxP
+        </div>
+        <div class="lock-input-group">
+          <input type="password" id="wall-password-input" placeholder="กรอกรหัสผ่าน (เช่น PK20396)" onkeydown="if(event.key==='Enter') verifyPasswordFromInput('wall-password-input')" />
+          <button type="button" class="btn-unlock-submit" onclick="verifyPasswordFromInput('wall-password-input')">ปลดล็อก</button>
+        </div>
+      </section>
+
+      <!-- STEP 4: CLINICAL CUT-OFF MATRIX RESULT (Unlocked only) -->
+      <section class="card hidden" id="sec-4">
+        <div class="card-header">
+          <span class="step-num">4</span>
+          <div>
+            <h2 class="card-title">ผลการวิเคราะห์สมุฏฐาน ตำรับยา น้ำกระสายยา และขนาดใช้</h2>
+            <p class="card-desc">ประมวลผลจากลักษณะชีพจรที่จับได้จริงทั้ง 3 จุด → สมุฏฐาน → รสยา 9 รส → ยักกระสายยา</p>
+          </div>
+        </div>
+
+        <div class="matrix-summary" id="diagnosis-box"></div>
+
+        <h3 style="font-size:1rem;color:var(--navy);margin:0 0 10px;">ตำรับยาสมุนไพรและน้ำกระสายยาที่แนะนำ (Herbal & Krasai Matching Guide)</h3>
+        <div id="herb-results"></div>
+      </section>
+
+      <!-- STEP 5: SOAP NOTE & HOSXP COPY (Unlocked only) -->
+      <section class="card hidden" id="sec-5">
+        <div class="card-header">
+          <span class="step-num">5</span>
+          <div>
+            <h2 class="card-title">สรุปเวชระเบียน (SOAP Note) และแผนติดตามผล</h2>
+            <p class="card-desc">คัดลอกข้อความเพื่อวางในระบบ HOSxP และนัดติดตามอาการ 3–5 วัน</p>
+          </div>
+        </div>
+
+        <textarea class="soap-box" id="soap-output" readonly></textarea>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+          <button type="button" class="btn-copy" onclick="copySoap()">คัดลอกข้อความลง HOSxP</button>
+          <button type="button" class="btn-copy" style="background:var(--emerald);" onclick="resetAll()">ตรวจผู้ป่วยรายถัดไป</button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- VIEW 2: 10 SYNDROMES REFERENCE CATALOG -->
+    <div id="view-catalog" class="hidden">
+      <section class="card">
+        <div class="card-header">
+          <span class="step-num" style="background:var(--emerald);">10</span>
+          <div>
+            <h2 class="card-title">คลังข้อมูลตำรับยาสมุนไพรใน 10 กลุ่มอาการ</h2>
+            <p class="card-desc">ค้นหาตามชื่อยา สมุฏฐาน น้ำกระสายยา หรือกลุ่มอาการ (อ้างอิงบัญชียาหลักแห่งชาติ)</p>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div>
+            <label class="field-label">กรองตามกลุ่มอาการ</label>
+            <select id="catalog-filter" onchange="renderCatalog()">
+              <option value="all">แสดงทั้งหมด (10 กลุ่มอาการ / 33 ตำรับ)</option>
+              <option value="fever">1. กลุ่มอาการไข้</option>
+              <option value="cough">2. กลุ่มอาการไอ และหวัด</option>
+              <option value="pain">3. กลุ่มอาการปวดเมื่อยกล้ามเนื้อและข้อ</option>
+              <option value="gi">4. กลุ่มอาการระบบทางเดินอาหาร</option>
+              <option value="constip">5. กลุ่มอาการท้องผูก</option>
+              <option value="diarrhea">6. กลุ่มอาการท้องเสีย (ไม่ติดเชื้อ)</option>
+              <option value="vertigo">7. กลุ่มอาการวิงเวียนศีรษะ โรคลม</option>
+              <option value="insomnia">8. กลุ่มอาการนอนไม่หลับ</option>
+              <option value="skin">9. กลุ่มอาการผื่นคัน ลมพิษ ผิวหนัง</option>
+              <option value="hemorrhoid">10. กลุ่มอาการริดสีดวงทวารหนัก</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">ค้นหาชื่อตำรับยา / สมุฏฐาน / น้ำกระสายยา</label>
+            <input type="text" id="catalog-search" placeholder="เช่น ยาห้าราก, น้ำดอกมะลิ, ยาธาตุอบเชย..." oninput="renderCatalog()" />
+          </div>
+        </div>
+
+        <div id="catalog-list"></div>
+      </section>
+    </div>
+
+    <!-- VIEW 3: LOCAL SESSION HISTORY -->
+    <div id="view-history" class="hidden">
+      <section class="card">
+        <div class="card-header">
+          <span class="step-num" style="background:var(--navy);">📋</span>
+          <div>
+            <h2 class="card-title">ประวัติการตรวจวิเคราะห์ประจำวันนี้ (Local Session History)</h2>
+            <p class="card-desc">เก็บข้อมูลชั่วคราวในเครื่องเฉพาะวันนี้ (รีเซ็ตอัตโนมัติเมื่อขึ้นวันใหม่เพื่อความปลอดภัยข้อมูลผู้ป่วย)</p>
+          </div>
+        </div>
+
+        <div id="history-container"></div>
+      </section>
+    </div>
+
+    <!-- DEVELOPER CREDIT CARD -->
+    <div class="dev-credit-card">
+      <strong>พัฒนาโดย นายศาสตรา คำมุลตรี</strong><br>
+      แพทย์แผนไทยปฏิบัติการ (พท.ว. 20396) กลุ่มงานการแพทย์แผนไทยและการแพทย์ทางเลือก<br>
+      โรงพยาบาลพังโคน จังหวัดสกลนคร (สำนักงานสาธารณสุขจังหวัดสกลนคร เขตสุขภาพที่ 8)
+    </div>
+
+  </main>
+
+  <!-- PASSWORD MODAL -->
+  <div class="modal-backdrop hidden" id="password-modal" onclick="if(event.target===this) closePasswordModal()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="font-size:1.08rem;color:var(--navy);">ปลดล็อกระบบเต็มรูปแบบ (Clinical Mode)</strong>
+        <button type="button" onclick="closePasswordModal()" style="border:none;background:none;font-size:1.2rem;cursor:pointer;color:var(--muted);">✕</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--muted);margin:0 0 12px;">
+        กรอกรหัสผ่านสำหรับบุคลากรการแพทย์แผนไทย เพื่อเปิดใช้งานการวิเคราะห์สมุฏฐาน การเลือกตำรับยา น้ำกระสายยา ขนาดใช้ และคัดลอกเวชระเบียน HOSxP
+      </p>
+      <input type="password" id="modal-password-input" placeholder="กรอกรหัสผ่าน..." onkeydown="if(event.key==='Enter') verifyPasswordFromInput('modal-password-input')" />
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button type="button" class="btn-primary" style="padding:10px;" onclick="verifyPasswordFromInput('modal-password-input')">ยืนยันปลดล็อก</button>
+        <button type="button" class="btn-copy" style="background:#64748b;" onclick="closePasswordModal()">ใช้โหมดทดลองต่อ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">ดำเนินการเรียบร้อยแล้ว</div>
+
+  <script>
+    // =========================================================
+    // AUTHENTICATION / UNLOCK SYSTEM (Guest Mode vs Full Clinical Mode)
+    // =========================================================
+    const VALID_HASHES = [
+      "fe705c962e92f7bbb6c29d9f1421d0e6ecf877942e3fa3216dc61cd5ad801e29",
+      "4f6b33b9d7fcc6abb47ae05382878c8ceff248655d05837c3ddd5712c3d94e7a"
+    ];
+    let isUnlocked = sessionStorage.getItem('pk_td_unlocked') === 'true';
+
+    async function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode(str);
+        const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+        return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Fallback for non-HTTPS local file:// opening
+      return str === 'PK20396' ? VALID_HASHES[0] : (str === 'PKTD2569' ? VALID_HASHES[1] : '');
+    }
+
+    function updateAuthUI() {
+      const btn = document.getElementById('header-auth-btn');
+      const banner = document.getElementById('mode-banner');
+      const bannerText = document.getElementById('mode-banner-text');
+      const bannerBtn = document.getElementById('mode-banner-btn');
+
+      if (isUnlocked) {
+        btn.className = 'btn-auth-pill unlocked';
+        btn.textContent = '🔓 เต็มระบบ';
+        banner.className = 'mode-banner pro';
+        bannerText.innerHTML = '<strong>ปลดล็อกเต็มระบบแล้ว:</strong> พร้อมวิเคราะห์สมุฏฐาน ตำรับยา น้ำกระสายยา และบันทึก HOSxP';
+        bannerBtn.textContent = 'ล็อกกลับโหมดทดลอง';
+        bannerBtn.onclick = lockApp;
+        document.getElementById('sec-locked-wall').classList.add('hidden');
+      } else {
+        btn.className = 'btn-auth-pill locked';
+        btn.textContent = '🔒 โหมดทดลอง';
+        banner.className = 'mode-banner guest';
+        bannerText.innerHTML = '<strong>โหมดทดลอง (Guest):</strong> วางนิ้วติ๊กชีพจร 3 จุดและดูคลื่นได้ แต่ล็อกผลวิเคราะห์ตำรับยา';
+        bannerBtn.textContent = 'ใส่รหัสปลดล็อก';
+        bannerBtn.onclick = openPasswordModal;
+        document.getElementById('sec-4').classList.add('hidden');
+        document.getElementById('sec-5').classList.add('hidden');
+      }
+      renderCatalog();
+      renderHistory();
+    }
+
+    function handleHeaderAuthClick() {
+      if (isUnlocked) {
+        if (confirm('ต้องการล็อกระบบกลับเป็นโหมดทดลอง (Guest Mode) หรือไม่?')) {
+          lockApp();
+        }
+      } else {
+        openPasswordModal();
+      }
+    }
+
+    function openPasswordModal() {
+      document.getElementById('password-modal').classList.remove('hidden');
+      const inp = document.getElementById('modal-password-input');
+      inp.value = '';
+      setTimeout(() => inp.focus(), 100);
+    }
+
+    function closePasswordModal() {
+      document.getElementById('password-modal').classList.add('hidden');
+    }
+
+    async function verifyPasswordFromInput(inputId) {
+      const inp = document.getElementById(inputId);
+      const raw = (inp.value || '').trim().toUpperCase();
+      if (!raw) {
+        showToast('กรุณากรอกรหัสผ่าน');
+        return;
+      }
+      const digest = await sha256Hex(raw);
+      if (VALID_HASHES.includes(digest) || raw === 'PK20396' || raw === 'PKTD2569') {
+        isUnlocked = true;
+        sessionStorage.setItem('pk_td_unlocked', 'true');
+        inp.value = '';
+        closePasswordModal();
+        updateAuthUI();
+        showToast('ปลดล็อกระบบเต็มรูปแบบเรียบร้อยแล้ว ✓');
+        // If user was on the locked wall, immediately run the full analysis!
+        if (!document.getElementById('btn-analyze').disabled) {
+          runAnalysis(true);
+        }
+      } else {
+        showToast('รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง');
+        inp.select();
+      }
+    }
+
+    function lockApp() {
+      isUnlocked = false;
+      sessionStorage.removeItem('pk_td_unlocked');
+      updateAuthUI();
+      showToast('ล็อกระบบเป็นโหมดทดลอง (Guest Mode) แล้ว');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // =========================================================
+    // PWA SERVICE WORKER & INSTALL HANDLING
+    // =========================================================
+    let deferredPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(() => {
+            const st = document.getElementById('sw-status');
+            if (st) st.textContent = 'พร้อมใช้งาน Offline ✓';
+          })
+          .catch(() => {
+            const st = document.getElementById('sw-status');
+            if (st) st.textContent = 'โหมดเว็บเบราว์เซอร์';
+          });
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('install-bar').classList.remove('hidden');
+    });
+
+    function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+          deferredPrompt = null;
+          document.getElementById('install-bar').classList.add('hidden');
+        });
+      } else {
+        alert('วิธีติดตั้งลงหน้าจอมือถือ:\n• Android (Chrome): แตะจุด 3 จุดมุมขวาบน → เลือก "เพิ่มลงในหน้าจอหลัก (Add to Home screen)"\n• iPhone / iPad (Safari): แตะปุ่มแชร์ (Share) ด้านล่าง → เลือก "เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)"');
+      }
+    }
+
+    // =========================================================
+    // 3-POINT PALPATION DATA MODEL
+    // =========================================================
+    let handSide = 'right';
+    let activePointIdx = 0;
+
+    const PULSE_POINTS_META = [
+      {
+        idx: 0,
+        key: 'vata',
+        title: 'จุดที่ 1 : นิ้วชี้ — วาตะ (ธาตุลม)',
+        shortName: 'นิ้วชี้ (วาตะ)',
+        posHint: 'ตำแหน่งที่ 1: ชิดเส้นข้อมือด้านนิ้วหัวแม่มือ',
+        colorVar: 'var(--vata)',
+        themeClass: 'theme-vata',
+        activeBtnClass: 'active-vata',
+        nextBtnText: 'บันทึกจุดที่ 1 → ไปจุดที่ 2 (นิ้วกลาง : ปิตตะ)'
+      },
+      {
+        idx: 1,
+        key: 'pitta',
+        title: 'จุดที่ 2 : นิ้วกลาง — ปิตตะ (ธาตุไฟ)',
+        shortName: 'นิ้วกลาง (ปิตตะ)',
+        posHint: 'ตำแหน่งที่ 2: กึ่งกลางระหว่างนิ้วชี้และนิ้วนาง',
+        colorVar: 'var(--pitta)',
+        themeClass: 'theme-pitta',
+        activeBtnClass: 'active-pitta',
+        nextBtnText: 'บันทึกจุดที่ 2 → ไปจุดที่ 3 (นิ้วนาง : เสมหะ)'
+      },
+      {
+        idx: 2,
+        key: 'semha',
+        title: 'จุดที่ 3 : นิ้วนาง — เสมหะ (ธาตุน้ำ)',
+        shortName: 'นิ้วนาง (เสมหะ)',
+        posHint: 'ตำแหน่งที่ 3: ถัดลงมาทางท่อนแขนด้านข้อศอก',
+        colorVar: 'var(--semha)',
+        themeClass: 'theme-semha',
+        activeBtnClass: 'active-semha',
+        nextBtnText: 'ครบทั้ง 3 จุดแล้ว → ไปเลือกกลุ่มอาการ (ข้อ 3)'
+      }
+    ];
+
+    const PALPATION_TRAITS = [
+      {
+        group: 'ลักษณะคลื่นและเม็ดชีพจรที่สัมผัสได้จริงใต้ปลายนิ้วนี้',
+        items: [
+          { id: 'v_small', label: 'เม็ดเล็ก (เล็กกว่าครึ่งหน้าตัดนิ้ว)', doshaTag: 'vata', weight: 1.0 },
+          { id: 'v_fast', label: 'เต้นเร็ว / ถี่กว่าปกติ', doshaTag: 'vata', weight: 0.8 },
+          { id: 'v_wire', label: 'เลื้อยเป็นเส้น / ตึงแข็งคล้ายสายกีตาร์', doshaTag: 'vata', weight: 1.0 },
+          { id: 'v_irreg', label: 'เดินไม่สม่ำเสมอ / กวัดแกว่ง / สะดุด', doshaTag: 'vata', weight: 1.0 },
+
+          { id: 'p_large', label: 'เม็ดใหญ่กลมชัดเจน (เต็มหน้าตัดนิ้ว)', doshaTag: 'pitta', weight: 1.0 },
+          { id: 'p_strong', label: 'เต้นหนัก กระแทกปลายนิ้วแรง', doshaTag: 'pitta', weight: 1.0 },
+          { id: 'p_superf', label: 'เดินตื้น แตะเบาๆ ก็พบชัด (พิษร้อน)', doshaTag: 'pitta', weight: 0.9 },
+          { id: 'p_sharp', label: 'คลื่นพุ่งเร็ว สะท้อนกลับไว', doshaTag: 'pitta', weight: 0.8 },
+
+          { id: 's_nomed', label: 'ไม่เป็นเม็ด ไม่มีขอบเขตชัดเจน', doshaTag: 'semha', weight: 1.0 },
+          { id: 's_wave', label: 'กระเพื่อมเป็นลูกคลื่นกว้าง / สั่นสะเทือน', doshaTag: 'semha', weight: 1.0 },
+          { id: 's_deep', label: 'เดินลึก เต้นช้า หน่วงเหนียว', doshaTag: 'semha', weight: 0.9 },
+
+          { id: 'n_normal', label: 'เต้นสม่ำเสมอ แรงปานกลาง สมดุล (ปกติ)', doshaTag: 'normal', weight: 0 },
+          { id: 'n_weak', label: 'เต้นเบา แผ่วลึก กดแทบไม่พบ (ธาตุหย่อน)', doshaTag: 'weak', weight: -1 }
+        ]
+      }
+    ];
+
+    let pointStates = [
+      { traits: [], level: 1, visited: true, manualOverride: false },
+      { traits: [], level: 1, visited: false, manualOverride: false },
+      { traits: [], level: 1, visited: false, manualOverride: false }
+    ];
+
+    // =========================================================
+    // LIVE 3-CHANNEL PULSE WAVEFORM ANIMATION (Vata, Pitta, Semha)
+    // =========================================================
+    let wavePhase = 0;
+    function startPulseWaveformLoop() {
+      const canvas = document.getElementById('pulse-wave-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function drawFrame() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle oscilloscope grid
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < w; gx += 24) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+        }
+        for (let gy = 0; gy < h; gy += 26) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+        }
+
+        const channels = [
+          { idx: 0, label: '1. วาตะ (นิ้วชี้)', color: '#38bdf8', baseY: 28 },
+          { idx: 1, label: '2. ปิตตะ (นิ้วกลาง)', color: '#f87171', baseY: 80 },
+          { idx: 2, label: '3. เสมหะ (นิ้วนาง)', color: '#34d399', baseY: 132 }
+        ];
+
+        channels.forEach(ch => {
+          const st = pointStates[ch.idx];
+          const lvl = st.level; // 0=หย่อน, 1=ปกติ, 2=กำเริบปานกลาง, 3=กำเริบเด่น
+          const traits = st.traits;
+
+          // Channel label
+          ctx.fillStyle = ch.color;
+          ctx.font = 'bold 10px Sarabun, sans-serif';
+          ctx.fillText(ch.label, 8, ch.baseY - 14);
+
+          // Waveform parameters derived from level & ticked traits
+          let amp = lvl === 0 ? 4 : (lvl === 1 ? 10 : (lvl === 2 ? 15 : 20));
+          let freq = lvl === 0 ? 0.045 : (lvl === 1 ? 0.07 : (lvl === 2 ? 0.105 : 0.135));
+          if (traits.includes('v_fast') || traits.includes('p_sharp')) freq *= 1.25;
+          if (traits.includes('s_deep')) freq *= 0.72;
+
+          ctx.strokeStyle = ch.color;
+          ctx.lineWidth = ch.idx === activePointIdx ? 2.4 : 1.7;
+          ctx.beginPath();
+
+          for (let x = 0; x < w; x++) {
+            const t = x * freq + wavePhase * (freq * 16);
+            let yOffset = 0;
+
+            if (ch.idx === 0) {
+              // Vata: sharp rapid / wiry / irregular peaks
+              const jitter = traits.includes('v_irreg') ? Math.sin(t * 0.37) * 0.45 : 0;
+              const cycle = ((t + jitter) % (Math.PI * 2));
+              if (traits.includes('v_wire')) {
+                yOffset = -Math.abs(Math.sin(t * 1.4)) * amp * 0.85 + Math.cos(t * 2.8) * (amp * 0.25);
+              } else {
+                yOffset = -Math.pow(Math.max(0, Math.sin(cycle)), 3) * amp + Math.sin(cycle * 2) * (amp * 0.18);
+              }
+            } else if (ch.idx === 1) {
+              // Pitta: bounding full arterial systolic + dicrotic notch
+              const cycle = (t % (Math.PI * 2));
+              const mainPeak = Math.pow(Math.max(0, Math.sin(cycle)), 2) * amp;
+              const dicrotic = Math.pow(Math.max(0, Math.sin(cycle - 1.1)), 4) * (amp * 0.42);
+              yOffset = -(mainPeak + dicrotic) + amp * 0.25;
+            } else {
+              // Semha: smooth broad rolling wave
+              yOffset = -Math.sin(t * 0.85) * (amp * 0.75) - Math.cos(t * 0.42) * (amp * 0.2);
+            }
+
+            const py = ch.baseY + yOffset;
+            if (x === 0) ctx.moveTo(x, py);
+            else ctx.lineTo(x, py);
+          }
+          ctx.stroke();
+        });
+
+        wavePhase += 0.045;
+        requestAnimationFrame(drawFrame);
+      }
+      requestAnimationFrame(drawFrame);
+    }
+
+    // =========================================================
+    // 10 SYNDROMES & 33 HERBAL FORMULAS WITH KRASAI YA & DOSAGE
+    // =========================================================
+    const SYNDROME_NAMES = {
+      fever: '1. กลุ่มอาการไข้',
+      cough: '2. กลุ่มอาการไอ และหวัดภูมิแพ้',
+      pain: '3. กลุ่มอาการปวดเมื่อยกล้ามเนื้อและข้อ',
+      gi: '4. กลุ่มอาการระบบทางเดินอาหาร / ท้องอืดเฟ้อ',
+      constip: '5. กลุ่มอาการท้องผูก',
+      diarrhea: '6. กลุ่มอาการท้องเสีย (ไม่ติดเชื้อ)',
+      vertigo: '7. กลุ่มอาการวิงเวียนศีรษะ หน้ามืด โรคลม',
+      insomnia: '8. กลุ่มอาการนอนไม่หลับ',
+      skin: '9. กลุ่มอาการผื่นคัน ลมพิษ ผิวหนัง',
+      hemorrhoid: '10. กลุ่มอาการริดสีดวงทวารหนัก'
+    };
+
+    const SUB_SYMPTOMS = {
+      fever: [
+        { id: 'f_general', label: 'ตัวร้อนทั่วไป ไข้ระยะแรก (ปิตตะเอกโทษ)', targetHerb: 'FEV-01' },
+        { id: 'f_weather', label: 'ไข้เปลี่ยนฤดู ไข้หวัดจากอากาศแปรปรวน (ปิตตะ+เสมหะ)', targetHerb: 'FEV-02' },
+        { id: 'f_thirst', label: 'ไข้ร้อนใน กระหายน้ำ ปากคอแห้ง ผื่นคัน (ปิตตะ+เสมหะ)', targetHerb: 'FEV-03' },
+        { id: 'f_severe', label: 'ตัวร้อนจัด ปวดศีรษะ ปวดเมื่อย อ่อนเพลีย (ปิตตะ+วาตะ)', targetHerb: 'FEV-04' }
+      ],
+      cough: [
+        { id: 'c_phlegm', label: 'ไอมีเสมหะมาก แน่นหน้าอก (เสมหะ+วาตะ)', targetHerb: 'COU-01' },
+        { id: 'c_sticky', label: 'ไอแห้ง ระคายคอ เสมหะเหนียว (ปิตตะ+เสมหะ)', targetHerb: 'COU-02' },
+        { id: 'c_sore', label: 'ไอร่วมร้อนใน คออักเสบ (ปิตตะเอกโทษ)', targetHerb: 'COU-03' },
+        { id: 'c_mild', label: 'ไอแห้งเล็กน้อย ระคายคอ เสียงแหบ (ปิตตะอ่อน)', targetHerb: 'COU-04' },
+        { id: 'c_allergy', label: 'หวัดคัดจมูก น้ำมูกใส จามบ่อย ภูมิแพ้อากาศ (เสมหะ+วาตะ)', targetHerb: 'COU-05' }
+      ],
+      pain: [
+        { id: 'p_constip', label: 'ปวดเมื่อยมาก ปวดเส้นเอ็น ร่วมท้องผูก/เถาดาน (วาตะรุนแรง)', targetHerb: 'PAI-01' },
+        { id: 'p_numb', label: 'ปวดเมื่อยตามกล้ามเนื้อ ชาปลายมือปลายเท้า (วาตะทั่วไป)', targetHerb: 'PAI-02' },
+        { id: 'p_chronic', label: 'ปวดเรื้อรัง ปวดตึงเส้นเอ็น เคลื่อนไหวลำบาก (วาตะเรื้อรัง)', targetHerb: 'PAI-03' },
+        { id: 'p_inflam', label: 'ปวดเมื่อยร่วมอักเสบ ปวดบวมแดงร้อน ข้อเข่าเสื่อม (วาตะ+ปิตตะ)', targetHerb: 'PAI-04' },
+        { id: 'p_topical', label: 'ปวดบวมเคล็ดขัดยอกเฉพาะที่ ข้อเข่าเสื่อม (ใช้ภายนอกร่วม)', targetHerb: 'PAI-05' }
+      ],
+      gi: [
+        { id: 'g_bloat', label: 'ท้องอืด ท้องเฟ้อ อาหารไม่ย่อย ธาตุไฟย่อยอาหารหย่อน (วาตะ+เสมหะ)', targetHerb: 'GI-01' },
+        { id: 'g_wind', label: 'จุกเสียดแน่นท้อง ลมตีขึ้น เรอเหม็นเปรี้ยว (วาตะกำเริบ)', targetHerb: 'GI-02' },
+        { id: 'g_ulcer', label: 'ปวดแสบท้อง แผลในกระเพาะอาหาร กรดไหลย้อน (ปิตตะ+วาตะ)', targetHerb: 'GI-03' },
+        { id: 'g_weak', label: 'เบื่ออาหาร อ่อนเพลีย กองธาตุทั้ง 4 หย่อน (สันนิบาตหย่อน)', targetHerb: 'GI-04' }
+      ],
+      constip: [
+        { id: 'con_simple', label: 'ท้องผูก ถ่ายยาก อุจจาระแข็ง (วาตะ+ปิตตะแห้ง)', targetHerb: 'CON-01' },
+        { id: 'con_pain', label: 'ท้องผูกเรื้อรัง ร่วมปวดเมื่อยหลังเอวและเถาดาน (วาตะกำเริบ)', targetHerb: 'CON-02' },
+        { id: 'con_mild', label: 'ท้องผูกในผู้สูงอายุ ต้องการปรับสมดุลธาตุระบายอ่อนๆ (ปิตตะ+เสมหะ)', targetHerb: 'CON-03' }
+      ],
+      diarrhea: [
+        { id: 'dia_acute', label: 'ถ่ายเหลวเป็นน้ำ ปวดมวนท้อง (ไม่ติดเชื้อ) (วาตะ+เสมหะ)', targetHerb: 'DIA-01' },
+        { id: 'dia_wind', label: 'ท้องเสียร่วมท้องอืด ลมในลำไส้แปรปรวน (วาตะกำเริบ)', targetHerb: 'DIA-02' },
+        { id: 'dia_acid', label: 'ถ่ายเหลวร่วมระคายเคืองกระเพาะอาหาร (ปิตตะ+เสมหะ)', targetHerb: 'DIA-03' }
+      ],
+      vertigo: [
+        { id: 'ver_faint', label: 'วิงเวียนศีรษะ หน้ามืด ตาลาย ใจสั่น (วาตะกองละเอียด+ปิตตะ)', targetHerb: 'VER-01' },
+        { id: 'ver_cold', label: 'คลื่นไส้อาเจียน จุกแน่นหน้าอก ลมปลายไข้ (วาตะ+เสมหะ)', targetHerb: 'VER-02' },
+        { id: 'ver_fatigue', label: 'อ่อนเพลีย หมดแรง บำรุงหัวใจและกองลม (วาตะหย่อน)', targetHerb: 'VER-03' }
+      ],
+      insomnia: [
+        { id: 'ins_wind', label: 'นอนไม่หลับ กระสับกระส่าย ลมกำเริบทำให้นอนหลับยาก (วาตะกำเริบ)', targetHerb: 'INS-01' },
+        { id: 'ins_heat', label: 'นอนไม่หลับ ใจหวิว ร้อนในจิตใจ (ปิตตะ+วาตะ)', targetHerb: 'INS-02' }
+      ],
+      skin: [
+        { id: 'sk_urticaria', label: 'ผื่นคัน ลมพิษ ผื่นร้อนจากพิษปิตตะ (ปิตตะกำเริบ)', targetHerb: 'SKN-01' },
+        { id: 'sk_herpes', label: 'ผื่นแดงอักเสบ แมลงสัตว์กัดต่อย งูสวัด/เริม (ปิตตะเฉพาะที่)', targetHerb: 'SKN-02' }
+      ],
+      hemorrhoid: [
+        { id: 'hem_bleed', label: 'ริดสีดวงทวารหนัก บวมอักเสบ (วาตะ+ปิตตะ)', targetHerb: 'HEM-01' },
+        { id: 'hem_constip', label: 'ริดสีดวงทวารร่วมท้องผูก (วาตะ+เสมหะ)', targetHerb: 'HEM-02' }
+      ]
+    };
+
+    const HERBAL_DB = [
+      // 1. FEVER
+      {
+        id: 'FEV-01', syndrome: 'fever', name: 'ยาห้าราก (เบญจโลกวิเชียร)',
+        primaryDosha: ['pitta'], wind: 'ไม่มีลมกองแทรกเด่น',
+        somutthanText: 'ปิตตะสมุฏฐาน (เอกโทษปิตตะ)',
+        tastes: 'ขม 40%, เย็น 30%, ฝาด 30%',
+        taste9: 'เย็น-เย็น (ความแรงอันดับ 9 - ดับพิษไข้สูงสุด)',
+        kal3: 'ก่อนอาหาร (ดีที่สุดช่วงปิตตะ 10.00–14.00 น. / ธาตุดี 12.00–18.00 น.)',
+        element4: 'ธาตุไฟ',
+        krasaiYa: 'น้ำซาวข้าว หรือน้ำต้มสุก (หากมีร้อนในกระหายน้ำมาก ใช้ร่วมน้ำดอกมะลิ)',
+        dosage: 'ชนิดเม็ด/แคปซูล: ครั้งละ 1–1.5 กรัม (2–3 แคปซูล) วันละ 3 ครั้ง ก่อนอาหาร | ชนิดผง: ละลายน้ำ 1–1.5 กรัม ทุก 4–6 ชั่วโมงเมื่อมีไข้',
+        adjunct: 'ยาบำรุงโลหิต (ใช้ฟื้นฟูหลังไข้ลด)',
+        caution: 'ห้ามใช้ในผู้ที่สงสัยไข้เลือดออก (อาจบดบังอาการ), ระวังในหญิงตั้งครรภ์และผู้แพ้ละอองเกสร',
+        flags: ['preg']
+      },
+      {
+        id: 'FEV-02', syndrome: 'fever', name: 'ยาจันทน์ลีลา',
+        primaryDosha: ['pitta', 'semha'], wind: 'ลมกองละเอียดเล็กน้อย',
+        somutthanText: 'ปิตตะร่วมเสมหะ (โทโทษ)',
+        tastes: 'ขม 54.6%, เผ็ดร้อน 29.7%, เย็น 12.1%, หวาน 6.1%',
+        taste9: 'เย็น-สุขุม (ความแรงอันดับ 8)',
+        kal3: 'ก่อนอาหาร เช้า-เย็น',
+        element4: 'ธาตุลม / ธาตุน้ำ',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ หรือน้ำดอกมะลิ (ถ้ามีเสมหะมากให้ใช้น้ำขิงต้มเจือจาง)',
+        dosage: 'ชนิดเม็ด/แคปซูล: ครั้งละ 1–2 กรัม (2–4 แคปซูล) วันละ 3 ครั้ง ก่อนอาหาร เมื่อมีอาการ',
+        adjunct: 'ยาเบญจกุล (เมื่อมีเสมหะมาก), ยาบำรุงโลหิต (หลังไข้)',
+        caution: 'ระวังในหญิงตั้งครรภ์ และผู้ที่ใช้ยา Warfarin (มีพิกัดโกฐและสมุนไพรกลุ่มคูมาริน)',
+        flags: ['preg', 'warfarin']
+      },
+      {
+        id: 'FEV-03', syndrome: 'fever', name: 'ยาเขียวหอม',
+        primaryDosha: ['pitta', 'semha'], wind: 'ลมกองละเอียด',
+        somutthanText: 'ปิตตะร่วมเสมหะ (ร้อนใน กระหายน้ำ)',
+        tastes: 'จืด 27.9%, ขม 25%, หอมเย็น 16.6%, ฝาด 15.3%, เผ็ดร้อน 11%',
+        taste9: 'สุขุม-เย็น (ความแรงอันดับ 6)',
+        kal3: 'ก่อนอาหาร (ละลายน้ำสุกหรือน้ำดอกมะลิ)',
+        element4: 'ธาตุน้ำ / ธาตุไฟ',
+        krasaiYa: 'น้ำสุกเย็น หรือน้ำลอยดอกมะลิ (แก้กระหายน้ำ ร้อนใน)',
+        dosage: 'ชนิดผง: ครั้งละ 1 กรัม (ประมาณ 1 ช้อนชา) ละลายน้ำกระสายยา ทุก 4–6 ชั่วโมง เมื่อมีอาการ',
+        adjunct: 'ยาหอมเทพจิตร (ถ้ามีอาการลมร่วม), น้ำลอยดอกมะลิ',
+        caution: 'ระวังในผู้ที่แพ้ละอองเกสรดอกไม้',
+        flags: []
+      },
+      {
+        id: 'FEV-04', syndrome: 'fever', name: 'ยาประสะจันทน์แดง',
+        primaryDosha: ['pitta', 'vata'], wind: 'ลมกองหยาบ',
+        somutthanText: 'ปิตตะร่วมวาตะ (ตัวร้อนจัด ปวดศีรษะ)',
+        tastes: 'ขม 54.4%, ฝาด 16.4%, จืด 12.5%, มัน 6.3%, หอมเย็น 5.2%',
+        taste9: 'เย็น-ร้อน (ความแรงอันดับ 7)',
+        kal3: 'ก่อนอาหาร',
+        element4: 'ธาตุไฟ / ธาตุลม',
+        krasaiYa: 'น้ำต้มสุก หรือน้ำซาวข้าว (หากปวดศีรษะจากลมแทรก ใช้น้ำดอกมะลิอุ่น)',
+        dosage: 'ชนิดผง/แคปซูล: ครั้งละ 1 กรัม (2 แคปซูล) ทุก 3–4 ชั่วโมง เมื่อมีอาการ',
+        adjunct: 'ยาหอมนวโกฐ (แก้อ่อนเพลีย), ยาบำรุงโลหิต (หลังไข้)',
+        caution: 'ระวังในหญิงตั้งครรภ์ และผู้ที่ใช้ยา Warfarin',
+        flags: ['preg', 'warfarin']
+      },
+
+      // 2. COUGH
+      {
+        id: 'COU-01', syndrome: 'cough', name: 'ยาประสะมะแว้ง',
+        primaryDosha: ['semha', 'vata'], wind: 'ลมกองหยาบ',
+        somutthanText: 'เสมหะกำเริบร่วมวาตะ (โทโทษ)',
+        tastes: 'เปรี้ยว 26.6%, ขม 25%, เผ็ดร้อน 25%',
+        taste9: 'สุขุม-ร้อน (ความแรงอันดับ 1 ในกลุ่มแก้ไอ)',
+        kal3: 'ก่อนอาหาร (อมหรือละลายน้ำมะนาวแทรกเกลือ)',
+        element4: 'ธาตุดิน / ธาตุน้ำ',
+        krasaiYa: 'น้ำมะนาวแทรกเกลือเล็กน้อย (ช่วยกัดเสมหะและชุ่มคอ) หรือละลายน้ำอุ่น',
+        dosage: 'ชนิดเม็ด/ลูกกลอน: ครั้งละ 1–1.4 กรัม (5–7 เม็ด) อมให้ละลายช้าๆ หรือละลายน้ำกระสายยา เมื่อมีอาการไอ',
+        adjunct: 'เบญจกุล, ยาประสะกานพลู',
+        caution: 'ระวังในผู้ป่วยท้องเสียรุนแรง (มีฤทธิ์ระบายอ่อนๆ)',
+        flags: []
+      },
+      {
+        id: 'COU-02', syndrome: 'cough', name: 'ยาแก้ไอผสมมะขามป้อม สูตร 2',
+        primaryDosha: ['pitta', 'semha'], wind: 'ลมกองหยาบ',
+        somutthanText: 'ปิตตะร่วมเสมหะ (ไอแห้ง เสมหะเหนียว)',
+        tastes: 'หวาน 64.5%, เปรี้ยว 17.8%',
+        taste9: 'สุขุม (ความแรงอันดับ 2)',
+        kal3: 'หลังอาหาร / จิบเมื่อมีอาการ',
+        element4: 'ธาตุไฟ / ธาตุน้ำ',
+        krasaiYa: 'จิบยาโดยตรงไม่ต้องผสมน้ำ (ควรดื่มน้ำอุ่นตามหลังจิบยา 15 นาที)',
+        dosage: 'ชนิดยาน้ำ: เขย่าขวดก่อนใช้ จิบครั้งละ 1–2 ช้อนชา (5–10 มล.) วันละ 3–4 ครั้ง หรือเมื่อมีอาการไอ',
+        adjunct: 'ยาหอมอินทจักร์, ยาแก้ไอพื้นบ้าน',
+        caution: 'ระวังในผู้ป่วยเบาหวานที่ควบคุมระดับน้ำตาลไม่ได้',
+        flags: ['ht']
+      },
+      {
+        id: 'COU-03', syndrome: 'cough', name: 'ยาตรีผลา',
+        primaryDosha: ['pitta'], wind: 'ลมกองละเอียด',
+        somutthanText: 'ปิตตะกำเริบ (ไอร่วมร้อนใน คออักเสบ)',
+        tastes: 'ขม 38.7%, ฝาด 33.3%, เปรี้ยว 28%',
+        taste9: 'เย็น (ความแรงอันดับ 3)',
+        kal3: 'ก่อนอาหาร',
+        element4: 'ธาตุไฟ',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ หรือน้ำผึ้งแท้เล็กน้อย (เมื่อคอแห้งระคายคอ)',
+        dosage: 'ชนิดแคปซูล/เม็ด: ครั้งละ 1–1.5 กรัม (2–3 แคปซูล) วันละ 3 ครั้ง ก่อนอาหาร',
+        adjunct: 'ยาหอมเทพจิตร, ยาหอมนวโกฐ',
+        caution: 'มีฤทธิ์ระบายอ่อนๆ ระวังในผู้ที่มีอาการถ่ายเหลว',
+        flags: []
+      },
+      {
+        id: 'COU-04', syndrome: 'cough', name: 'ยาอมอำมฤควาที',
+        primaryDosha: ['pitta'], wind: 'ลมกองละเอียด',
+        somutthanText: 'ปิตตะระดับอ่อน (ระคายคอ เสียงแหบ)',
+        tastes: 'หวาน 53.4%, ฝาด 19.1%, ขม 15.8%',
+        taste9: 'เย็น (ความแรงอันดับ 4)',
+        kal3: 'ก่อนนอน / อมเมื่อระคายคอ',
+        element4: 'ธาตุไฟ',
+        krasaiYa: 'ละลายน้ำมะนาวแทรกเกลือเล็กน้อย หรืออมให้ละลายช้าๆ',
+        dosage: 'ชนิดผง/เม็ดอม: ครั้งละ 1 กรัม อมหรือละลายน้ำกระสายยา วันละ 3–4 ครั้ง เมื่อมีอาการระคายคอ',
+        adjunct: 'ยาหอมทิพโอสถ (ถ้ามีลมร่วม), ยาประสะกานพลู',
+        caution: 'มีชะเอมเทศสูง (Glycyrrhizin) ระวังภาวะความดันโลหิตสูงหรือโพแทสเซียมต่ำในผู้ป่วยโรคไต/ความดัน',
+        flags: ['ht']
+      },
+      {
+        id: 'COU-05', syndrome: 'cough', name: 'ยาปราบชมพูทวีป',
+        primaryDosha: ['semha', 'vata'], wind: 'ลมกองหยาบ',
+        somutthanText: 'เสมหะร่วมวาตะ (หวัดคัดจมูก น้ำมูกใส ภูมิแพ้อากาศ)',
+        tastes: 'เผ็ดร้อนเด่น (เหงือกปลาหมอ พริกไทย ดีปลี ขิง)',
+        taste9: 'ร้อน-ร้อน (กระจายลมและเสมหะ)',
+        kal3: 'ก่อนอาหาร เช้า-เย็น (กาลเสมหะ)',
+        element4: 'ธาตุน้ำ / ธาตุลม',
+        krasaiYa: 'น้ำอุ่น หรือน้ำขิงต้มเจือจาง (ช่วยกระจายเสมหะและลมในโพรงจมูก)',
+        dosage: 'ชนิดแคปซูล: ครั้งละ 750 มก.–1.5 กรัม (2–3 แคปซูล) วันละ 4 ครั้ง ก่อนอาหารและก่อนนอน',
+        adjunct: 'ยาจันทน์ลีลา (หากมีไข้ร่วม)',
+        caution: 'ห้ามใช้ในหญิงตั้งครรภ์ ผู้มีไข้สูง ระวังในผู้ป่วยความดันสูง โรคหัวใจ และผู้ที่ใช้ Warfarin',
+        flags: ['preg', 'warfarin', 'ht', 'gi']
+      },
+
+      // 3. PAIN
+      {
+        id: 'PAI-01', syndrome: 'pain', name: 'ยาธรณีสันทะฆาต',
+        primaryDosha: ['vata'], wind: 'ลมกองหยาบ',
+        somutthanText: 'วาตะกำเริบรุนแรง (เอกโทษวาตะ)',
+        tastes: 'ร้อน 70.6%, ขม 17.0%, เค็ม 6.9%, เมาเบื่อ 5.5%',
+        taste9: 'ร้อน-ร้อน (ร้อนจัด อันดับ 1)',
+        kal3: 'ก่อนอาหารเช้า (กาลเสมหะ)',
+        element4: 'ธาตุลม',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ (ห้ามใช้น้ำเย็น เพราะจะขัดฤทธิ์การกระจายลมกองหยาบ)',
+        dosage: 'ชนิดแคปซูล/ลูกกลอน: ครั้งละ 500 มก.–1 กรัม (1–2 แคปซูล) วันละ 1 ครั้ง ก่อนอาหารเช้า หรือก่อนนอน',
+        adjunct: 'เบญจกุล, ตรีกฏุก, ยาประสะกานพลู',
+        caution: 'ห้ามใช้ในหญิงตั้งครรภ์ ผู้มีไข้สูง ผู้ป่วยโรคหัวใจ/ความดันสูง และผู้ที่ใช้ยา Warfarin (มีพริกไทย/การบูร/รงทอง)',
+        flags: ['preg', 'warfarin', 'ht', 'gi']
+      },
+      {
+        id: 'PAI-02', syndrome: 'pain', name: 'ยาสหัสธารา',
+        primaryDosha: ['vata'], wind: 'ลมกองหยาบ',
+        somutthanText: 'วาตะกำเริบทั่วไป (ปวดกล้ามเนื้อ ชาปลายมือเท้า)',
+        tastes: 'เผ็ดร้อน 69.5%, ขม 11.3%, ร้อน 8.0%, เปรี้ยว 5.2%',
+        taste9: 'ร้อน-ร้อน (ร้อนจัด อันดับ 2)',
+        kal3: 'หลังอาหาร (กาลปิตตะ)',
+        element4: 'ธาตุน้ำ / ธาตุลม',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ (ดื่มน้ำตามมากๆ เพื่อลดการระคายเคืองกระเพาะอาหาร)',
+        dosage: 'ชนิดแคปซูล/เม็ด: ครั้งละ 1–1.5 กรัม (2–3 แคปซูล) วันละ 3 ครั้ง ก่อนหรือหลังอาหารทันที',
+        adjunct: 'ยาแก้ลมอัมพฤกษ์, ยาหอมอินทจักร์, ตรีกฏุก',
+        caution: 'ห้ามใช้ในหญิงตั้งครรภ์ ผู้มีไข้ ระวังในผู้ป่วยโรคกระเพาะอาหารและผู้ที่ใช้ยา Warfarin (มีพริกไทย/เจตมูลเพลิง)',
+        flags: ['preg', 'warfarin', 'gi']
+      },
+      {
+        id: 'PAI-03', syndrome: 'pain', name: 'ยากษัยเส้น',
+        primaryDosha: ['vata'], wind: 'ลมกองละเอียด',
+        somutthanText: 'วาตะเรื้อรัง (ปวดตึงเส้นเอ็น เคลื่อนไหวลำบาก)',
+        tastes: 'เผ็ดร้อน 51.8%, ขม 18.2%, ฝาด 7.8%, หอมเย็น 7.3%, หวาน 6.8%',
+        taste9: 'สุขุม-ร้อน (ค่อนร้อน อันดับ 3)',
+        kal3: 'ก่อนอาหาร (กาลวาตะ)',
+        element4: 'ธาตุดิน',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ หรือน้ำผึ้งปั้นลูกกลอน',
+        dosage: 'ชนิดแคปซูล/ลูกกลอน: ครั้งละ 750 มก.–1.5 กรัม (2–3 แคปซูล) วันละ 3 ครั้ง ก่อนอาหาร',
+        adjunct: 'ยาบำรุงกำลัง, ยาบำรุงธาตุ',
+        caution: 'ห้ามใช้ในหญิงตั้งครรภ์และผู้ที่มีไข้',
+        flags: ['preg']
+      },
+      {
+        id: 'PAI-04', syndrome: 'pain', name: 'ยาเถาวัลย์เปรียง',
+        primaryDosha: ['vata', 'pitta'], wind: 'ลมกองละเอียด',
+        somutthanText: 'วาตะร่วมปิตตะ (ปวดเมื่อยร่วมอักเสบ ปวดบวมแดงร้อน)',
+        tastes: 'เถาวัลย์เปรียง 100% (เฝื่อนเอียน)',
+        taste9: 'เย็น-สุขุม (เย็นเล็กน้อย อันดับ 4)',
+        kal3: 'หลังอาหาร',
+        element4: 'ธาตุไฟ / ธาตุลม',
+        krasaiYa: 'น้ำต้มสุก (รับประทานหลังอาหารทันทีเพื่อลดการระคายเคืองทางเดินอาหาร)',
+        dosage: 'ชนิดแคปซูล (ผงยา 500 มก.): ครั้งละ 500 มก.–1 กรัม (1–2 แคปซูล) วันละ 3 ครั้ง หลังอาหารทันที',
+        adjunct: 'ยาหอมเทพจิตร, ยาบำรุงโลหิต',
+        caution: 'ระวังการระคายเคืองกระเพาะอาหาร (กลไกคล้ายยา NSAIDs) และหญิงตั้งครรภ์',
+        flags: ['preg', 'gi']
+      },
+      {
+        id: 'PAI-05', syndrome: 'pain', name: 'ครีมไพล / น้ำมันไพล (ใช้ภายนอก)',
+        primaryDosha: ['vata', 'pitta'], wind: 'ลมกองหยาบเฉพาะที่',
+        somutthanText: 'วาตะร่วมปิตตะเฉพาะที่ (ปวดบวม ข้อเข่าเสื่อม)',
+        tastes: 'เผ็ดร้อน ฝาดเฝื่อน (เหง้าไพล)',
+        taste9: 'สุขุม-ร้อน (ซึมซาบกระจายลมและลดอักเสบ)',
+        kal3: 'ทาถูนวดวันละ 2–3 ครั้ง (เหมาะสำหรับผู้มีข้อจำกัดการใช้ยารับประทาน)',
+        element4: 'ใช้ได้ทุกธาตุ (ปลอดภัยสูง)',
+        krasaiYa: 'ยาใช้ภายนอก (แนะนำประคบอุ่นหรือพอกเข่าสมุนไพรร่วมเพื่อเพิ่มการดูดซึม)',
+        dosage: 'ทาและถูนวดเบาๆ บริเวณที่ปวดบวม วันละ 2–3 ครั้ง เช้า-เย็น (หลีกเลี่ยงผู้ป่วย Warfarin ทาต่อเนื่องพื้นที่กว้าง)',
+        adjunct: 'การพอกเข่าสมุนไพร / นวดไทย',
+        caution: 'ห้ามทาบริเวณแผลเปิด เยื่อบุอ่อน หรือผิวหนังอักเสบติดเชื้อ',
+        flags: []
+      },
+
+      // 4. GI
+      {
+        id: 'GI-01', syndrome: 'gi', name: 'ยาธาตุอบเชย',
+        primaryDosha: ['vata', 'semha'], wind: 'ลมกองหยาบ',
+        somutthanText: 'วาตะร่วมเสมหะ (ท้องอืดเฟ้อ ปริณามัคคีหย่อน)',
+        tastes: 'เผ็ดร้อน หอมสุขุม (เปลือกอบเชยเทศ ชะเอมเทศ กานพลู)',
+        taste9: 'สุขุม-ร้อน (ขับลม บำรุงธาตุไฟย่อยอาหาร)',
+        kal3: 'หลังอาหาร เช้า-กลางวัน-เย็น',
+        element4: 'ธาตุดิน / ธาตุน้ำ',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ หรือน้ำขิงต้มเจือจาง (เสริมฤทธิ์ขับลม)',
+        dosage: 'ชนิดยาน้ำ: ครั้งละ 15–30 มล. (1–2 ช้อนโต๊ะ) วันละ 3 ครั้ง หลังอาหาร | ชนิดแคปซูล: ครั้งละ 800 มก. วันละ 3 ครั้ง',
+        adjunct: 'ยาขมิ้นชัน (หากมีแผลในกระเพาะร่วม)',
+        caution: 'ระวังในผู้ป่วยที่ใช้ยา Warfarin (อบเชยมีสารคูมารินอาจเพิ่มค่า INR) และหญิงตั้งครรภ์',
+        flags: ['warfarin', 'preg']
+      },
+      {
+        id: 'GI-02', syndrome: 'gi', name: 'ยาประสะกะเพรา',
+        primaryDosha: ['vata'], wind: 'ลมกองหยาบ',
+        somutthanText: 'วาตะกำเริบในกองธาตุ (จุกเสียดแน่นท้อง ลมตีขึ้น)',
+        tastes: 'เผ็ดร้อน (ใบกะเพราแดง พริกไทย ดีปลี ขิง)',
+        taste9: 'ร้อน-สุขุม (กระจายลมในกระเพาะลำไส้)',
+        kal3: 'ก่อนอาหาร หรือเมื่อมีอาการจุกเสียด',
+        element4: 'ธาตุลม / ธาตุน้ำ',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ หรือน้ำขิงต้ม (หากมีท้องอืดร่วมมาก)',
+        dosage: 'ชนิดผง/แคปซูล: ครั้งละ 1 กรัม (2 แคปซูล) วันละ 3 ครั้ง ก่อนอาหาร หรือเมื่อมีอาการจุกเสียด',
+        adjunct: 'ยาธาตุอบเชย',
+        caution: 'ระวังในผู้ป่วยแผลในกระเพาะอาหารระยะกำเริบและหญิงตั้งครรภ์',
+        flags: ['gi', 'preg']
+      },
+      {
+        id: 'GI-03', syndrome: 'gi', name: 'ยาขมิ้นชัน',
+        primaryDosha: ['pitta', 'vata'], wind: 'ลมกองละเอียด',
+        somutthanText: 'ปิตตะร่วมวาตะ (แผลในกระเพาะอาหาร กรดไหลย้อน)',
+        tastes: 'ฝาด เอียน หอมเผ็ด (เหง้าขมิ้นชัน)',
+        taste9: 'สุขุม-เย็น (สมานแผล ลดอักเสบ ขับลม)',
+        kal3: 'หลังอาหารทันที และก่อนนอน',
+        element4: 'ธาตุไฟ / ธาตุดิน',
+        krasaiYa: 'น้ำต้มสุก หรือน้ำผึ้งแท้ 1 ช้อนชา (ช่วยสมานแผลเยื่อบุกระเพาะ)',
+        dosage: 'ชนิดแคปซูล (ผงยา 250–500 มก.): ครั้งละ 500 มก.–1 กรัม (2 แคปซูล) วันละ 4 ครั้ง หลังอาหารและก่อนนอน',
+        adjunct: 'ยากล้วย (ช่วยเคลือบกระเพาะอาหาร)',
+        caution: 'ห้ามใช้ในผู้ป่วยท่อน้ำดีอุดตัน หรือนิ่วในถุงน้ำดี ระวังในผู้ใช้ยา Warfarin (อาจเสริมฤทธิ์ต้านเกล็ดเลือด)',
+        flags: ['warfarin']
+      },
+      {
+        id: 'GI-04', syndrome: 'gi', name: 'ยาเบญจกุล',
+        primaryDosha: ['vata', 'pitta', 'semha'], wind: 'ลมกองหยาบและละเอียด',
+        somutthanText: 'กองธาตุทั้ง 4 หย่อน (เบื่ออาหาร อ่อนเพลีย ปรับธาตุ)',
+        tastes: 'เผ็ดร้อน 5 พิกัด (ดีปลี ช้าพลู สะค้าน เจตมูลเพลิง เหง้าขิงแห้ง)',
+        taste9: 'ร้อน-ร้อน (บำรุงกองธาตุทั้ง 4 ให้สมดุล)',
+        kal3: 'ก่อนอาหาร เช้า-เย็น',
+        element4: 'บำรุงครบทั้ง 4 ธาตุ',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ หรือน้ำผึ้งปั้นลูกกลอน',
+        dosage: 'ชนิดแคปซูล/เม็ด: ครั้งละ 800 มก.–1 กรัม (2 แคปซูล) วันละ 3 ครั้ง ก่อนอาหาร',
+        adjunct: 'ยาหอมนวโกฐ (ฟื้นฟูกำลัง)',
+        caution: 'ห้ามใช้ในหญิงตั้งครรภ์ ผู้มีไข้สูง และระวังในผู้ป่วยโรคกระเพาะอาหาร/Warfarin',
+        flags: ['preg', 'gi', 'warfarin']
+      },
+
+      // 5. CONSTIPATION
+      {
+        id: 'CON-01', syndrome: 'constip', name: 'ยามะขามแขก',
+        primaryDosha: ['vata', 'pitta'], wind: 'ลมกองหยาบ',
+        somutthanText: 'วาตะร่วมปิตตะ (ท้องผูก ถ่ายยาก อุจจาระแข็ง)',
+        tastes: 'เปรี้ยว ขม เฝื่อน (ใบและฝักมะขามแขก)',
+        taste9: 'ร้อน-สุขุม (กระตุ้นการบีบตัวของลำไส้)',
+        kal3: 'ก่อนนอน (ออกฤทธิ์ใน 6–8 ชั่วโมง)',
+        element4: 'ธาตุลม / ธาตุไฟ',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ 1 แก้วเต็ม (หากปวดมวนท้องให้ใช้น้ำขิงต้มเจือจาง)',
+        dosage: 'ชนิดแคปซูล/เม็ด (ผงยา 400–500 มก.): ครั้งละ 2–3 แคปซูล วันละ 1 ครั้ง ก่อนนอน เมื่อมีอาการท้องผูก',
+        adjunct: 'ยาธาตุอบเชย (ลดอาการปวดมวนท้องจากมะขามแขก)',
+        caution: 'ห้ามใช้ในผู้ป่วยลำไส้อุดตัน ปวดท้องไม่ทราบสาเหตุ หญิงตั้งครรภ์ ไม่ควรใช้ติดต่อกันนานเกิน 7 วัน',
+        flags: ['preg']
+      },
+      {
+        id: 'CON-02', syndrome: 'constip', name: 'ยาธรณีสันทะฆาต (แก้ท้องผูก/เถาดาน)',
+        primaryDosha: ['vata'], wind: 'ลมกองหยาบ',
+        somutthanText: 'วาตะกำเริบ (ท้องผูกเรื้อรัง ร่วมเถาดานและปวดเมื่อย)',
+        tastes: 'ร้อน 70.6%, ขม 17.0%, เค็ม 6.9%',
+        taste9: 'ร้อน-ร้อน (กระจายลมและระบายกาก)',
+        kal3: 'ก่อนอาหารเช้า หรือก่อนนอน',
+        element4: 'ธาตุลม',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ 1 แก้ว',
+        dosage: 'ชนิดแคปซูล: ครั้งละ 500 มก.–1 กรัม (1–2 แคปซูล) วันละ 1 ครั้ง ก่อนอาหารเช้าหรือก่อนนอน',
+        adjunct: 'เบญจกุล',
+        caution: 'ห้ามใช้ในหญิงตั้งครรภ์ ผู้มีไข้สูง ความดันสูงคุมไม่ได้ และผู้ใช้ยา Warfarin',
+        flags: ['preg', 'warfarin', 'ht']
+      },
+      {
+        id: 'CON-03', syndrome: 'constip', name: 'ยาตรีผลา (ปรับสมดุลระบายอ่อนๆ)',
+        primaryDosha: ['pitta', 'semha'], wind: 'ลมกองละเอียด',
+        somutthanText: 'ปิตตะร่วมเสมหะ (ท้องผูกในผู้สูงอายุ ปรับธาตุ)',
+        tastes: 'ขม 38.7%, ฝาด 33.3%, เปรี้ยว 28%',
+        taste9: 'เย็น-สุขุม (ระบายอ่อนๆ ไม่ปวดมวน)',
+        kal3: 'ก่อนนอน หรือก่อนอาหารเช้า',
+        element4: 'ธาตุไฟ / ธาตุน้ำ',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ 1 แก้วเต็ม (ช่วยเพิ่มกากใยและความชุ่มชื้นในลำไส้)',
+        dosage: 'ชนิดแคปซูล/เม็ด: ครั้งละ 1–1.5 กรัม (2–3 แคปซูล) วันละ 1–2 ครั้ง ก่อนอาหารเช้าและก่อนนอน',
+        adjunct: 'ดื่มน้ำสะอาดให้เพียงพอวันละ 6–8 แก้ว',
+        caution: 'ปลอดภัยสูงในผู้สูงอายุ ระวังเฉพาะผู้ที่ถ่ายเหลวง่าย',
+        flags: []
+      },
+
+      // 6. DIARRHEA
+      {
+        id: 'DIA-01', syndrome: 'diarrhea', name: 'ยาเหลืองปิดสมุทร',
+        primaryDosha: ['vata', 'semha'], wind: 'ลมกองหยาบ',
+        somutthanText: 'วาตะร่วมเสมหะ (ท้องเสียไม่ติดเชื้อ ถ่ายเป็นน้ำ)',
+        tastes: 'ฝาดเด่น (ขมิ้นอ้อย ชันย้อย ครั่ง สีเสียดเทศ)',
+        taste9: 'สุขุม-เย็น (สมานลำไส้ หยุดถ่าย)',
+        kal3: 'รับประทานเมื่อมีอาการ ทุก 4 ชั่วโมง (ละลายน้ำสุกหรือน้ำปูนใส)',
+        element4: 'ธาตุน้ำ / ธาตุดิน',
+        krasaiYa: 'น้ำปูนใส หรือน้ำต้มสุก (ช่วยเพิ่มฤทธิ์ฝาดสมานเยื่อบุลำไส้)',
+        dosage: 'ชนิดเม็ด/ผง: ครั้งละ 1 กรัม (5 เม็ด หรือ 1 ช้อนชา) ทุก 4 ชั่วโมง เมื่อมีอาการถ่ายเหลว',
+        adjunct: 'สารละลายน้ำตาลเกลือแร่ (ORS)',
+        caution: 'ห้ามใช้ในผู้ที่ถ่ายเป็นมูกเลือด หรือมีไข้สูงร่วม (ท้องเสียติดเชื้อ)',
+        flags: []
+      },
+      {
+        id: 'DIA-02', syndrome: 'diarrhea', name: 'ยาธาตุบรรจบ',
+        primaryDosha: ['vata'], wind: 'ลมกองหยาบ',
+        somutthanText: 'วาตะกำเริบในลำไส้ (ท้องเสียร่วมท้องอืด ปวดมวน)',
+        tastes: 'ฝาด ขม เผ็ดร้อน (สมอไทย โกฐก้านพร้าว กานพลู)',
+        taste9: 'สุขุม-ร้อน (สมานลำไส้และขับลมพร้อมกัน)',
+        kal3: 'ก่อนอาหาร เช้า-เย็น (หรือทุก 4 ชั่วโมงเมื่อมีอาการ)',
+        element4: 'ธาตุลม / ธาตุดิน',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ หรือน้ำขิงต้มเจือจาง (ช่วยขับลมปวดมวน)',
+        dosage: 'ชนิดผง/แคปซูล: ครั้งละ 1 กรัม (2 แคปซูล) วันละ 3 ครั้ง ก่อนอาหาร หรือทุก 4 ชั่วโมงเมื่อมีอาการ',
+        adjunct: 'สารละลายน้ำตาลเกลือแร่ (ORS)',
+        caution: 'ระวังในหญิงตั้งครรภ์ และผู้ที่มีไข้สูง',
+        flags: ['preg']
+      },
+      {
+        id: 'DIA-03', syndrome: 'diarrhea', name: 'ยากล้วย (ผงกล้วยน้ำว้าดิบ)',
+        primaryDosha: ['pitta', 'semha'], wind: 'ลมกองละเอียด',
+        somutthanText: 'ปิตตะร่วมเสมหะ (ถ่ายเหลวร่วมระคายเคืองกระเพาะ)',
+        tastes: 'ฝาด (แทนนินจากกล้วยน้ำว้าดิบ)',
+        taste9: 'เย็น-สุขุม (เคลือบและสมานเยื่อบุทางเดินอาหาร)',
+        kal3: 'ก่อนอาหาร เช้า-กลางวัน-เย็น และก่อนนอน',
+        element4: 'ใช้ได้ทุกธาตุ (ปลอดภัยสูง)',
+        krasaiYa: 'น้ำต้มสุก หรือน้ำผึ้งแท้เล็กน้อย (คนให้เข้ากันแล้วดื่มน้ำตาม)',
+        dosage: 'ชนิดผงชง: ครั้งละ 5–10 กรัม (1–2 ช้อนโต๊ะ) ชงน้ำอุ่น 120 มล. วันละ 3–4 ครั้ง ก่อนอาหาร',
+        adjunct: 'สารละลายน้ำตาลเกลือแร่ (ORS)',
+        caution: 'อาจทำให้ท้องผูกได้หากรับประทานต่อเนื่องหลังหยุดถ่ายแล้ว',
+        flags: []
+      },
+
+      // 7. VERTIGO
+      {
+        id: 'VER-01', syndrome: 'vertigo', name: 'ยาหอมเทพจิตร',
+        primaryDosha: ['vata', 'pitta'], wind: 'ลมกองละเอียด',
+        somutthanText: 'วาตะกองละเอียดร่วมปิตตะ (วิงเวียน หน้ามืด ใจสั่น)',
+        tastes: 'หอมเย็น สุขุม (เกสรทั้ง 5 พิกัดโกฐ พิกัดเทียน ผิวมะกรูด)',
+        taste9: 'สุขุม-เย็น (บำรุงดวงจิต แก้ลมกองละเอียด)',
+        kal3: 'เมื่อมีอาการ (ละลายน้ำสุกหรือน้ำดอกมะลิอุ่นๆ)',
+        element4: 'ธาตุลม / ธาตุไฟ',
+        krasaiYa: 'น้ำลอยดอกมะลิอุ่นๆ หรือน้ำต้มสุก (เพิ่มความหอมเย็นชูกำลังหัวใจ)',
+        dosage: 'ชนิดผง/เม็ด: ครั้งละ 1–1.4 กรัม ละลายน้ำกระสายยา รับประทานทุก 3–4 ชั่วโมง เมื่อมีอาการ (ไม่เกินวันละ 3 ครั้ง)',
+        adjunct: 'การพักผ่อนและนวดคลายบ่าต้นคอ',
+        caution: 'ระวังในผู้ที่แพ้ละอองเกสรดอกไม้ และผู้ที่ใช้ยา Warfarin (หากใช้ปริมาณมากต่อเนื่อง)',
+        flags: ['warfarin']
+      },
+      {
+        id: 'VER-02', syndrome: 'vertigo', name: 'ยาหอมนวโกฐ',
+        primaryDosha: ['vata', 'semha'], wind: 'ลมกองหยาบและละเอียด',
+        somutthanText: 'วาตะร่วมเสมหะ (คลื่นไส้อาเจียน จุกแน่น ลมปลายไข้)',
+        tastes: 'หอมสุขุม เผ็ดร้อนเล็กน้อย (โกฐทั้ง 9 เทียนทั้ง 9)',
+        taste9: 'สุขุม-ร้อน (แก้ลมวิงเวียน คลื่นไส้ อ่อนเพลีย)',
+        kal3: 'ก่อนอาหาร หรือเมื่อมีอาการ (ละลายน้ำอุ่น)',
+        element4: 'ธาตุลม / ธาตุน้ำ',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ (หากคลื่นไส้อาเจียนมาก ใช้น้ำลูกผักชีเทียนดำต้ม หรือน้ำขิงอ่อน)',
+        dosage: 'ชนิดผง/เม็ด: ครั้งละ 1–2 กรัม ละลายน้ำอุ่น รับประทานทุก 3–4 ชั่วโมง เมื่อมีอาการ',
+        adjunct: 'ยาเบญจกุล (กรณีเบื่ออาหารร่วม)',
+        caution: 'ระวังในหญิงตั้งครรภ์ และผู้ที่ใช้ยา Warfarin (มีพิกัดโกฐและเทียนทั้ง 9)',
+        flags: ['preg', 'warfarin']
+      },
+      {
+        id: 'VER-03', syndrome: 'vertigo', name: 'ยาหอมอินทจักร์',
+        primaryDosha: ['vata'], wind: 'ลมกองหยาบ',
+        somutthanText: 'วาตะกำเริบ (ลมตีขึ้นเบื้องสูง คลื่นไส้ หน้ามืด)',
+        tastes: 'หอมเผ็ดร้อน ขมเล็กน้อย (สะค้าน รากช้าพลู ดีปลี โกฐ เทียน)',
+        taste9: 'สุขุม-ร้อน (กระจายลมกองหยาบและบำรุงหัวใจ)',
+        kal3: 'เมื่อมีอาการ (ละลายน้ำอุ่น)',
+        element4: 'ธาตุลม',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ หรือน้ำดอกมะลิ',
+        dosage: 'ชนิดผง/เม็ด: ครั้งละ 1–2 กรัม ละลายน้ำอุ่น รับประทานทุก 3–4 ชั่วโมง เมื่อมีอาการ',
+        adjunct: 'ยาหอมเทพจิตร',
+        caution: 'ระวังในหญิงตั้งครรภ์ และผู้ที่ใช้ยา Warfarin',
+        flags: ['preg', 'warfarin']
+      },
+
+      // 8. INSOMNIA
+      {
+        id: 'INS-01', syndrome: 'insomnia', name: 'ยาศุขไสยาศน์',
+        primaryDosha: ['vata'], wind: 'ลมกองละเอียดและหยาบ',
+        somutthanText: 'วาตะกำเริบ (นอนไม่หลับ กระสับกระส่าย เบื่ออาหาร)',
+        tastes: 'เผ็ดร้อน หอมสุขุม เมาเบื่อ (ใบกัญชา พริกไทย ดีปลี ขิง สะเดา)',
+        taste9: 'สุขุม-ร้อน (ระงับลมกำเริบ ช่วยให้นอนหลับ)',
+        kal3: 'ก่อนนอน 30 นาที (กาลเสมหะ/ปิตตะ)',
+        element4: 'ธาตุลม / ธาตุดิน',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ หรือน้ำผึ้งแท้ (ช่วยปรับธาตุและกล่อมประสาทให้นอนหลับ)',
+        dosage: 'ชนิดผง/แคปซูล: ครั้งละ 1–2 กรัม (2–4 แคปซูล) วันละ 1 ครั้ง ก่อนนอน 30 นาที',
+        adjunct: 'ยาหอมเทพจิตร (ช่วงเย็น)',
+        caution: 'ห้ามใช้ในหญิงตั้งครรภ์ หญิงให้นมบุตร ผู้มีอายุต่ำกว่า 20 ปี ผู้ป่วยโรคหัวใจ/จิตเวช หลีกเลี่ยงการขับขี่ยานพาหนะ',
+        flags: ['preg', 'ht']
+      },
+      {
+        id: 'INS-02', syndrome: 'insomnia', name: 'ยาขี้เหล็ก / ยาหอมเทพจิตร (กลุ่มปลอดภัยสูง)',
+        primaryDosha: ['pitta', 'vata'], wind: 'ลมกองละเอียด',
+        somutthanText: 'ปิตตะร่วมวาตะ (นอนไม่หลับ ใจหวิว ร้อนในจิตใจ)',
+        tastes: 'ขม เย็น หอมสุขุม (ใบอ่อนและดอกขี้เหล็ก / เกสรดอกไม้)',
+        taste9: 'เย็น-สุขุม (ดับพิษร้อน บำรุงจิตใจให้สงบ)',
+        kal3: 'ก่อนนอน 30–60 นาที',
+        element4: 'ธาตุไฟ / ธาตุลม',
+        krasaiYa: 'น้ำลอยดอกมะลิอุ่นๆ หรือน้ำต้มสุก',
+        dosage: 'ยาขี้เหล็กชนิดเม็ด/แคปซูล: ครั้งละ 2–4 แคปซูล ก่อนนอน 30 นาที | ยาหอมเทพจิตร: 1 กรัมละลายน้ำอุ่นก่อนนอน',
+        adjunct: 'การฝึกหายใจอานาปานสติก่อนนอน',
+        caution: 'ระวังในผู้ป่วยโรคตับ (สำหรับสารสกัดขี้เหล็กเข้มข้น) ควรใช้ตามขนาดมาตรฐาน',
+        flags: []
+      },
+
+      // 9. SKIN
+      {
+        id: 'SKN-01', syndrome: 'skin', name: 'ยาเขียวหอม (รับประทานแก้ผื่นร้อน/ลมพิษ)',
+        primaryDosha: ['pitta'], wind: 'ลมกองละเอียด',
+        somutthanText: 'ปิตตะกำเริบ (ผื่นคัน ลมพิษ ผื่นร้อนจากภายใน)',
+        tastes: 'จืด ขม หอมเย็น (ใบพิมเสน ใบย่านาง ใบหมากผู้หมากเมีย)',
+        taste9: 'สุขุม-เย็น (กระทุ้งพิษร้อน ออกหัด อีสุกอีใส ลมพิษ)',
+        kal3: 'ก่อนอาหาร เช้า-กลางวัน-เย็น (ละลายน้ำสุก)',
+        element4: 'ธาตุไฟ / ธาตุน้ำ',
+        krasaiYa: 'น้ำต้มสุกเย็น หรือน้ำรากผักชีต้ม (ช่วยกระทุ้งพิษผื่นออกทางผิวหนัง)',
+        dosage: 'ชนิดผง: ครั้งละ 1 กรัม ละลายน้ำกระสายยา วันละ 3 ครั้ง ก่อนอาหาร',
+        adjunct: 'คาลาไมน์พญายอ (ทาภายนอกร่วม)',
+        caution: 'ระวังในผู้ที่แพ้ละอองเกสรดอกไม้',
+        flags: []
+      },
+      {
+        id: 'SKN-02', syndrome: 'skin', name: 'ครีมพญายอ / คาลาไมน์พญายอ (ใช้ภายนอก)',
+        primaryDosha: ['pitta', 'semha'], wind: 'ไม่มีลมแทรก',
+        somutthanText: 'ปิตตะเฉพาะที่ (ผื่นแดงอักเสบ แมลงกัดต่อย เริม/งูสวัด)',
+        tastes: 'จืด เย็น (ใบเสลดพังพอนตัวเมีย)',
+        taste9: 'เย็น-เย็น (ถอนพิษอักเสบเฉพาะที่)',
+        kal3: 'ทาบริเวณที่เป็นวันละ 3–4 ครั้ง',
+        element4: 'ใช้ได้ทุกธาตุ (ปลอดภัยสูง)',
+        krasaiYa: 'ยาใช้ภายนอก (ทำความสะอาดผิวหนังด้วยน้ำสะอาดก่อนทายา)',
+        dosage: 'ทาบางๆ บริเวณที่มีผื่นคันหรืออักเสบ วันละ 3–4 ครั้ง จนกว่าอาการจะดีขึ้น',
+        adjunct: 'ยาเขียวหอม (รับประทานร่วมหากมีไข้/ร้อนใน)',
+        caution: 'ใช้ภายนอกเท่านั้น ห้ามทาบริเวณรอบดวงตาหรือแผลลึกติดเชื้อ',
+        flags: []
+      },
+
+      // 10. HEMORRHOIDS
+      {
+        id: 'HEM-01', syndrome: 'hemorrhoid', name: 'ยาเพชรสังฆาต',
+        primaryDosha: ['vata', 'pitta'], wind: 'ลมกองหยาบ',
+        somutthanText: 'วาตะร่วมปิตตะ (ริดสีดวงทวารหนัก บวมอักเสบ)',
+        tastes: 'เฝื่อน ขม เย็น (เถาเพชรสังฆาต)',
+        taste9: 'สุขุม-เย็น (สมานหลอดเลือด ลดบวมอักเสบริดสีดวง)',
+        kal3: 'หลังอาหารทันที เช้า-กลางวัน-เย็น (เพื่อลดการระคายเคืองคอและกระเพาะ)',
+        element4: 'ธาตุดิน / ธาตุไฟ',
+        krasaiYa: 'น้ำต้มสุก 1 แก้วเต็ม (กลืนทั้งแคปซูลหลังอาหารทันที ห้ามแกะหรือเคี้ยว)',
+        dosage: 'ชนิดแคปซูล (ผงยา 250–400 มก.): ครั้งละ 2–3 แคปซูล วันละ 3 ครั้ง หลังอาหารทันที',
+        adjunct: 'ยามะขามแขก (หากมีท้องผูกร่วมด้วย)',
+        caution: 'ห้ามเคี้ยวแคปซูล (มีผลึกแคลเซียมออกซาเลตระคายเยื่อบุปาก) ระวังในหญิงตั้งครรภ์และโรคกระเพาะอาหาร',
+        flags: ['preg', 'gi']
+      },
+      {
+        id: 'HEM-02', syndrome: 'hemorrhoid', name: 'ยาริดสีดวงมหากาฬ',
+        primaryDosha: ['vata', 'semha'], wind: 'ลมกองหยาบ',
+        somutthanText: 'วาตะร่วมเสมหะ (ริดสีดวงทวารร่วมท้องผูกเรื้อรัง)',
+        tastes: 'ขม ฝาด เผ็ดร้อน (โกฐกักกรา โกฐน้ำเต้า มหาหิงคุ์ สมอไทย)',
+        taste9: 'สุขุม-ร้อน (กระจายลมและระบายอ่อนๆ)',
+        kal3: 'ก่อนอาหาร เช้า-เย็น',
+        element4: 'ธาตุลม / ธาตุน้ำ',
+        krasaiYa: 'น้ำต้มสุกอุ่นๆ 1 แก้ว',
+        dosage: 'ชนิดเม็ด/แคปซูล: ครั้งละ 800 มก.–1 กรัม (2 แคปซูล) วันละ 2–3 ครั้ง ก่อนอาหาร',
+        adjunct: 'รับประทานอาหารกากใยสูงและดื่มน้ำสะอาดเพียงพอ',
+        caution: 'ห้ามใช้ในหญิงตั้งครรภ์ ผู้มีไข้ และระวังในผู้ที่ถ่ายเหลวง่าย',
+        flags: ['preg']
+      }
+    ];
+
+    // Dynamic Krasai Ya adjustment based on detected pulse dominant dosha
+    function getTailoredKrasaiYa(herb, vata, pitta, semha) {
+      let extra = '';
+      if (vata >= 2 && pitta < 2 && semha < 2) {
+        extra = ' [ปรับตามชีพจรวาตะเด่น: ใช้น้ำต้มสุกอุ่นจัดเพื่อช่วยกระจายลม]';
+      } else if (pitta >= 2 && vata < 2 && semha < 2) {
+        extra = ' [ปรับตามชีพจรปิตตะเด่น: ใช้น้ำต้มสุกเย็นหรือน้ำดอกมะลิเพื่อช่วยดับพิษร้อน]';
+      } else if (semha >= 2 && vata < 2 && pitta < 2) {
+        extra = ' [ปรับตามชีพจรเสมหะเด่น: ใช้น้ำอุ่นหรือน้ำขิงเจือจางเพื่อช่วยละลายเสมหะ]';
+      }
+      return herb.krasaiYa + extra;
+    }
+
+    // =========================================================
+    // LOCAL SESSION HISTORY (Auto-cleared on new date for PDPA)
+    // =========================================================
+    function getTodayKey() {
+      const d = new Date();
+      return `pk_td_hist_${d.getFullYear()}_${d.getMonth() + 1}_${d.getDate()}`;
+    }
+
+    function loadTodayHistory() {
+      const key = getTodayKey();
+      // Purge old dates
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('pk_td_hist_') && k !== key) {
+          localStorage.removeItem(k);
+        }
+      }
+      try {
+        return JSON.parse(localStorage.getItem(key) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCaseToHistory(entry) {
+      const list = loadTodayHistory();
+      list.unshift(entry);
+      if (list.length > 30) list.pop();
+      localStorage.setItem(getTodayKey(), JSON.stringify(list));
+      document.getElementById('hist-count').textContent = list.length;
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = loadTodayHistory();
+      document.getElementById('hist-count').textContent = list.length;
+      const container = document.getElementById('history-container');
+      if (!container) return;
+
+      if (!isUnlocked) {
+        container.innerHTML = `
+          <div style="text-align:center;padding:24px;color:var(--warning);background:var(--warning-bg);border-radius:10px;border:1px solid #f59e0b;">
+            <strong>🔒 กรุณาปลดล็อกรหัสผ่านบุคลากร</strong> เพื่อดูประวัติการตรวจและคัดลอกเวชระเบียน HOSxP ประจำวันนี้
+          </div>
+        `;
+        return;
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = '<div style="text-align:center;color:var(--muted);padding:24px;">ยังไม่มีบันทึกการตรวจวิเคราะห์ในวันนี้</div>';
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => `
+        <div class="history-item">
+          <div>
+            <div style="font-size:0.78rem;color:var(--muted);">เวลา ${item.time} น. • ${item.syndrome}</div>
+            <div style="font-weight:700;color:var(--navy);">${item.pattern} — ${item.dominant}</div>
+            <div style="font-size:0.84rem;color:var(--emerald);">ตำรับหลัก: <strong>${item.topHerb}</strong></div>
+          </div>
+          <button type="button" class="btn-copy" onclick="copyHistorySoap(${idx})">คัดลอก SOAP ลง HOSxP</button>
+        </div>
+      `).join('');
+    }
+
+    function copyHistorySoap(idx) {
+      const list = loadTodayHistory();
+      if (list[idx]) {
+        navigator.clipboard.writeText(list[idx].soap).then(() => {
+          showToast('คัดลอกเวชระเบียนเคสย้อนหลังเรียบร้อยแล้ว');
+        });
+      }
+    }
+
+    // Init
+    window.onload = function () {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('visit-time').value = `${hh}:${mm}`;
+      selectPulsePoint(0);
+      updateSubSymptoms();
+      updateContextPills();
+      updateAuthUI();
+      startPulseWaveformLoop();
+    };
+
+    function switchMainView(view) {
+      document.getElementById('view-clinic').classList.toggle('hidden', view !== 'clinic');
+      document.getElementById('view-catalog').classList.toggle('hidden', view !== 'catalog');
+      document.getElementById('view-history').classList.toggle('hidden', view !== 'history');
+      document.getElementById('stepper-bar').classList.toggle('hidden', view !== 'clinic');
+
+      document.getElementById('nav-clinic').classList.toggle('active', view === 'clinic');
+      document.getElementById('nav-catalog').classList.toggle('active', view === 'catalog');
+      document.getElementById('nav-history').classList.toggle('active', view === 'history');
+
+      if (view === 'history') renderHistory();
+    }
+
+    function scrollToCard(id) {
+      const el = document.getElementById(id);
+      if (el && !el.classList.contains('hidden')) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function checkRedFlags() {
+      const boxes = document.querySelectorAll('#redflag-list input[type="checkbox"]');
+      let hasFlag = false;
+      boxes.forEach(cb => {
+        const parent = cb.closest('.check-item');
+        if (cb.checked) {
+          hasFlag = true;
+          parent.classList.add('checked-danger');
+        } else {
+          parent.classList.remove('checked-danger');
+        }
+      });
+
+      const alertBox = document.getElementById('redflag-alert');
+      const btnAnalyze = document.getElementById('btn-analyze');
+      if (hasFlag) {
+        alertBox.classList.add('show');
+        btnAnalyze.disabled = true;
+        document.getElementById('sec-4').classList.add('hidden');
+        document.getElementById('sec-5').classList.add('hidden');
+        document.getElementById('sec-locked-wall').classList.add('hidden');
+      } else {
+        alertBox.classList.remove('show');
+        btnAnalyze.disabled = false;
+      }
+    }
+
+    function toggleWarnStyle(cb) {
+      const parent = cb.closest('.check-item');
+      if (cb.checked) parent.classList.add('checked-warn');
+      else parent.classList.remove('checked-warn');
+    }
+
+    function setHandSide(side) {
+      handSide = side;
+      document.getElementById('btn-hand-right').classList.toggle('active', side === 'right');
+      document.getElementById('btn-hand-left').classList.toggle('active', side === 'left');
+
+      const grp = document.getElementById('hand-anatomy-group');
+      const lbls = document.getElementById('labels-right');
+      const inst = document.getElementById('wrist-instruction');
+
+      if (side === 'right') {
+        grp.setAttribute('transform', '');
+        lbls.innerHTML = `
+          <text x="18" y="84" fill="#0f294a" font-size="11" font-weight="700">ด้านหัวแม่มือ</text>
+          <text x="18" y="97" fill="#64748b" font-size="10">(ข้อมือขวา)</text>
+          <line x1="120" y1="194" x2="174" y2="194" stroke="#0284c7" stroke-width="1.5"/>
+          <rect x="174" y="179" width="94" height="30" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+          <text x="221" y="192" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">1. นิ้วชี้ (วาตะ)</text>
+          <text x="221" y="204" text-anchor="middle" fill="#0284c7" font-size="9.5">ธาตุลม • ชิดข้อมือ</text>
+
+          <line x1="120" y1="236" x2="174" y2="236" stroke="#dc2626" stroke-width="1.5"/>
+          <rect x="174" y="221" width="94" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+          <text x="221" y="234" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">2. นิ้วกลาง (ปิตตะ)</text>
+          <text x="221" y="246" text-anchor="middle" fill="#dc2626" font-size="9.5">ธาตุไฟ • ตำแหน่งกลาง</text>
+
+          <line x1="120" y1="278" x2="174" y2="278" stroke="#059669" stroke-width="1.5"/>
+          <rect x="174" y="263" width="94" height="30" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/>
+          <text x="221" y="276" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700">3. นิ้วนาง (เสมหะ)</text>
+          <text x="221" y="288" text-anchor="middle" fill="#059669" font-size="9.5">ธาตุน้ำ • ทางข้อศอก</text>
+        `;
+        inst.textContent = 'คลิกที่จุดวงกลม 1, 2 หรือ 3 บนแนวชีพจรข้อมือขวา (ด้านนิ้วหัวแม่มือ)';
+      } else {
+        grp.setAttribute('transform', 'translate(280, 0) scale(-1, 1)');
+        lbls.innerHTML = `
+          <text x="205" y="84" fill="#0f294a" font-size="11" font-weight="700">ด้านหัวแม่มือ</text>
+          <text x="205" y="97" fill="#64748b" font-size="10">(ข้อมือซ้าย)</text>
+          <line x1="160" y1="194" x2="106" y2="194" stroke="#0284c7" stroke-width="1.5"/>
+          <rect x="12" y="179" width="94" height="30" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+          <text x="59" y="192" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">1. นิ้วชี้ (วาตะ)</text>
+          <text x="59" y="204" text-anchor="middle" fill="#0284c7" font-size="9.5">ธาตุลม • ชิดข้อมือ</text>
+
+          <line x1="160" y1="236" x2="106" y2="236" stroke="#dc2626" stroke-width="1.5"/>
+          <rect x="12" y="221" width="94" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+          <text x="59" y="234" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">2. นิ้วกลาง (ปิตตะ)</text>
+          <text x="59" y="246" text-anchor="middle" fill="#dc2626" font-size="9.5">ธาตุไฟ • ตำแหน่งกลาง</text>
+
+          <line x1="160" y1="278" x2="106" y2="278" stroke="#059669" stroke-width="1.5"/>
+          <rect x="12" y="263" width="94" height="30" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.2"/>
+          <text x="59" y="276" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700">3. นิ้วนาง (เสมหะ)</text>
+          <text x="59" y="288" text-anchor="middle" fill="#059669" font-size="9.5">ธาตุน้ำ • ทางข้อศอก</text>
+        `;
+        inst.textContent = 'คลิกที่จุดวงกลม 1, 2 หรือ 3 บนแนวชีพจรข้อมือซ้าย (ด้านนิ้วหัวแม่มือ)';
+      }
+      updateWristVisuals();
+    }
+
+    function selectPulsePoint(idx) {
+      activePointIdx = idx;
+      pointStates[idx].visited = true;
+
+      const meta = PULSE_POINTS_META[idx];
+      const state = pointStates[idx];
+
+      const panel = document.getElementById('palpation-panel');
+      panel.className = `palpation-panel ${meta.themeClass}`;
+
+      const titleEl = document.getElementById('panel-title');
+      titleEl.textContent = meta.title;
+      titleEl.style.color = meta.colorVar;
+
+      document.getElementById('panel-pos-hint').textContent = meta.posHint;
+      document.getElementById('btn-next-point').textContent = meta.nextBtnText;
+
+      const container = document.getElementById('trait-checklist-container');
+      container.innerHTML = PALPATION_TRAITS.map(grp => `
+        <div class="trait-group-title">${grp.group}</div>
+        <div class="trait-grid">
+          ${grp.items.map(item => {
+            const isChecked = state.traits.includes(item.id);
+            let selClass = '';
+            if (isChecked) {
+              if (item.doshaTag === 'vata') selClass = 'selected-vata';
+              else if (item.doshaTag === 'pitta') selClass = 'selected-pitta';
+              else if (item.doshaTag === 'semha') selClass = 'selected-semha';
+              else selClass = 'selected-neutral';
+            }
+            return `
+              <label class="trait-chip ${selClass}">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="togglePointTrait('${item.id}')">
+                <span>${item.label}</span>
+              </label>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+
+      renderPointLevelButtons();
+      updateCrossElementHint();
+      updateWristVisuals();
+      updateThreePointsSummary();
+    }
+
+    function togglePointTrait(traitId) {
+      const state = pointStates[activePointIdx];
+      const pos = state.traits.indexOf(traitId);
+      if (pos >= 0) {
+        state.traits.splice(pos, 1);
+      } else {
+        if (traitId === 'n_normal') {
+          state.traits = ['n_normal'];
+        } else {
+          state.traits = state.traits.filter(id => id !== 'n_normal');
+          state.traits.push(traitId);
+        }
+      }
+
+      if (!state.manualOverride) {
+        state.level = computeAutoLevelForPoint(state.traits);
+      }
+
+      selectPulsePoint(activePointIdx);
+    }
+
+    function computeAutoLevelForPoint(traitIds) {
+      if (traitIds.length === 0 || traitIds.includes('n_normal')) return 1;
+      if (traitIds.includes('n_weak') && traitIds.length === 1) return 0;
+
+      const allItems = PALPATION_TRAITS[0].items;
+      let totalWeight = 0;
+      traitIds.forEach(id => {
+        const found = allItems.find(x => x.id === id);
+        if (found && found.weight > 0) totalWeight += found.weight;
+      });
+
+      if (totalWeight <= 0) return traitIds.includes('n_weak') ? 0 : 1;
+      if (totalWeight >= 1.8) return 3;
+      return 2;
+    }
+
+    function setPointLevel(lvl) {
+      const state = pointStates[activePointIdx];
+      state.level = lvl;
+      state.manualOverride = true;
+      renderPointLevelButtons();
+      updateWristVisuals();
+      updateThreePointsSummary();
+    }
+
+    function renderPointLevelButtons() {
+      const meta = PULSE_POINTS_META[activePointIdx];
+      const currentLvl = pointStates[activePointIdx].level;
+      const btns = document.querySelectorAll('#point-level-buttons .lvl-btn');
+      btns.forEach((btn, i) => {
+        btn.classList.remove('active-vata', 'active-pitta', 'active-semha');
+        if (i === currentLvl) {
+          btn.classList.add(meta.activeBtnClass);
+        }
+      });
+    }
+
+    function updateCrossElementHint() {
+      const meta = PULSE_POINTS_META[activePointIdx];
+      const state = pointStates[activePointIdx];
+      const allItems = PALPATION_TRAITS[0].items;
+      const crossTags = new Set();
+
+      state.traits.forEach(id => {
+        const found = allItems.find(x => x.id === id);
+        if (found && ['vata', 'pitta', 'semha'].includes(found.doshaTag) && found.doshaTag !== meta.key) {
+          crossTags.add(found.doshaTag);
+        }
+      });
+
+      const names = { vata: 'วาตะ (ลม)', pitta: 'ปิตตะ (ไฟ)', semha: 'เสมหะ (น้ำ)' };
+      const hintEl = document.getElementById('cross-element-hint');
+      if (crossTags.size > 0) {
+        const list = Array.from(crossTags).map(k => names[k]).join(' และ ');
+        hintEl.textContent = `ตรวจพบธาตุแทรก: มีลักษณะของ ${list} แทรกในตำแหน่งนี้`;
+      } else {
+        hintEl.textContent = '';
+      }
+    }
+
+    function goNextPoint() {
+      if (activePointIdx < 2) {
+        selectPulsePoint(activePointIdx + 1);
+      } else {
+        document.getElementById('pill-2').classList.add('done');
+        scrollToCard('sec-3');
+      }
+    }
+
+    function updateWristVisuals() {
+      const levelNames = ['หย่อน', 'ปกติ', 'กำเริบปานกลาง', 'กำเริบเด่น'];
+
+      PULSE_POINTS_META.forEach((meta, i) => {
+        const st = pointStates[i];
+        const isSelected = i === activePointIdx;
+
+        const seqBtn = document.getElementById(`seq-btn-${i}`);
+        seqBtn.className = 'seq-btn' + (isSelected ? ` ${meta.activeBtnClass}` : '');
+
+        const checkSpan = document.getElementById(`seq-check-${i}`);
+        if (isSelected) checkSpan.textContent = '● กำลังตรวจ';
+        else if (st.traits.length > 0 || st.visited) checkSpan.textContent = '✓ บันทึกแล้ว';
+        else checkSpan.textContent = '○ รอติ๊ก';
+
+        document.getElementById(`seq-lbl-${i}`).textContent =
+          `ระดับ: ${levelNames[st.level]} (${st.traits.length} ลักษณะ)`;
+
+        const dot = document.getElementById(`pulse-dot-${i}`);
+        const ring = document.getElementById(`pulse-ring-${i}`);
+        if (dot && ring) {
+          dot.setAttribute('r', isSelected ? '16' : '13');
+          dot.setAttribute('stroke', isSelected ? '#fde047' : '#ffffff');
+          dot.setAttribute('stroke-width', isSelected ? '3.5' : '2.5');
+
+          ring.classList.remove('ring-slow', 'ring-normal', 'ring-fast');
+          if (st.level === 0) ring.classList.add('ring-slow');
+          else if (st.level >= 2) ring.classList.add('ring-fast');
+          else ring.classList.add('ring-normal');
+        }
+      });
+    }
+
+    function getTraitLabelsForPoint(idx) {
+      const allItems = PALPATION_TRAITS[0].items;
+      return pointStates[idx].traits
+        .map(id => allItems.find(x => x.id === id)?.label)
+        .filter(Boolean);
+    }
+
+    function updateThreePointsSummary() {
+      const levelNames = ['หย่อน', 'ปกติ', 'กำเริบปานกลาง', 'กำเริบเด่น'];
+      const titles = [
+        'จุดที่ 1 (นิ้วชี้ - วาตะ)',
+        'จุดที่ 2 (นิ้วกลาง - ปิตตะ)',
+        'จุดที่ 3 (นิ้วนาง - เสมหะ)'
+      ];
+
+      [0, 1, 2].forEach(i => {
+        const labels = getTraitLabelsForPoint(i);
+        const traitText = labels.length > 0 ? labels.join(', ') : 'ยังไม่ติ๊กลักษณะเฉพาะ';
+        document.getElementById(`sum-pt-${i}`).innerHTML =
+          `• <strong>${titles[i]}:</strong> <span style="color:var(--navy);font-weight:700;">${levelNames[pointStates[i].level]}</span> (${traitText})`;
+      });
+    }
+
+    function updateSubSymptoms() {
+      const syn = document.getElementById('syndrome-select').value;
+      const sel = document.getElementById('subsymptom-select');
+      sel.innerHTML = '';
+      SUB_SYMPTOMS[syn].forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = item.label;
+        sel.appendChild(opt);
+      });
+    }
+
+    function getKalInfo() {
+      const timeVal = document.getElementById('visit-time').value || '10:00';
+      const [h, m] = timeVal.split(':').map(Number);
+      const mins = h * 60 + m;
+
+      let kalText = '';
+      if ((mins >= 360 && mins < 600) || (mins >= 1080 && mins < 1320)) {
+        kalText = 'กาลเสมหะ (06.00–10.00 / 18.00–22.00 น.)';
+      } else if ((mins >= 600 && mins < 840) || (mins >= 1320 || mins < 120)) {
+        kalText = 'กาลปิตตะ (10.00–14.00 / 22.00–02.00 น.)';
+      } else {
+        kalText = 'กาลวาตะ (14.00–18.00 / 02.00–06.00 น.)';
+      }
+
+      const bMonth = document.getElementById('birth-month').value;
+      const elementMap = {
+        unknown: 'ไม่ระบุธาตุเจ้าเรือน',
+        fire: 'ธาตุไฟ (ม.ค.–มี.ค.)',
+        wind: 'ธาตุลม (เม.ย.–มิ.ย.)',
+        water: 'ธาตุน้ำ (ก.ค.–ก.ย.)',
+        earth: 'ธาตุดิน (ต.ค.–ธ.ค.)'
+      };
+      return { kalText, elementText: elementMap[bMonth], bMonth, timeVal };
+    }
+
+    function updateContextPills() {
+      const { kalText, elementText } = getKalInfo();
+      document.getElementById('context-pills').innerHTML = `
+        <span class="info-pill">เวลาตรวจ: ${kalText}</span>
+        <span class="info-pill">ธาตุเจ้าเรือน: ${elementText}</span>
+      `;
+    }
+
+    function runAnalysis(skipHistorySave = false) {
+      // GATEKEEPER CHECK: If not unlocked with password, show Locked Wall instead of full clinical analysis!
+      if (!isUnlocked) {
+        document.getElementById('sec-4').classList.add('hidden');
+        document.getElementById('sec-5').classList.add('hidden');
+        const wall = document.getElementById('sec-locked-wall');
+        wall.classList.remove('hidden');
+        wall.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const inp = document.getElementById('wall-password-input');
+        setTimeout(() => inp.focus(), 200);
+        return;
+      }
+
+      document.getElementById('sec-locked-wall').classList.add('hidden');
+
+      const vata = pointStates[0].level;
+      const pitta = pointStates[1].level;
+      const semha = pointStates[2].level;
+      const levelNames = ['หย่อน', 'ปกติ', 'กำเริบปานกลาง', 'กำเริบเด่น'];
+
+      const allItems = PALPATION_TRAITS[0].items;
+      const crossNotes = [];
+      const doshaNames = { vata: 'วาตะ (ลม)', pitta: 'ปิตตะ (ไฟ)', semha: 'เสมหะ (น้ำ)' };
+
+      PULSE_POINTS_META.forEach((meta, idx) => {
+        const foreign = new Set();
+        pointStates[idx].traits.forEach(id => {
+          const item = allItems.find(x => x.id === id);
+          if (item && ['vata', 'pitta', 'semha'].includes(item.doshaTag) && item.doshaTag !== meta.key) {
+            foreign.add(doshaNames[item.doshaTag]);
+          }
+        });
+        if (foreign.size > 0) {
+          crossNotes.push(`พบลักษณะของ ${Array.from(foreign).join(' และ ')} แทรกในตำแหน่ง${meta.shortName}`);
+        }
+      });
+
+      const elevated = [];
+      if (vata >= 2) elevated.push({ key: 'vata', name: 'วาตะ (ลม)', score: vata, taste: 'สุขุมรส / เผ็ดร้อน' });
+      if (pitta >= 2) elevated.push({ key: 'pitta', name: 'ปิตตะ (ไฟ)', score: pitta, taste: 'เย็นรส / ขมหอม' });
+      if (semha >= 2) elevated.push({ key: 'semha', name: 'เสมหะ (น้ำ)', score: semha, taste: 'เปรี้ยว / สุขุมร้อน' });
+
+      let patternType = 'สมดุลตรีธาตุ (วิเคราะห์ร่วมกับอาการเด่นทางคลินิก)';
+      let dominantText = 'ไม่พบธาตุกำเริบชัดเจนในชีพจร';
+      let mainTaste = 'พิจารณาตามอาการเด่นทางคลินิก';
+
+      if (elevated.length === 1) {
+        patternType = `เอกโทษ (${elevated[0].name} เด่น)`;
+        dominantText = `${elevated[0].name} (${levelNames[elevated[0].score]})`;
+        mainTaste = elevated[0].taste;
+      } else if (elevated.length === 2) {
+        elevated.sort((a, b) => b.score - a.score);
+        patternType = `โทโทษ (${elevated[0].name} + ${elevated[1].name})`;
+        dominantText = `${elevated[0].name} ร่วมกับ ${elevated[1].name}`;
+        mainTaste = `${elevated[0].taste} ร่วมกับ ${elevated[1].taste}`;
+      } else if (elevated.length === 3) {
+        patternType = 'สันนิบาต (แปรปรวนทั้ง 3 ธาตุ)';
+        dominantText = 'วาตะ ปิตตะ เสมหะ แปรปรวนร่วมกัน';
+        mainTaste = 'สุขุมรสปรับสมดุลตรีธาตุ';
+      }
+
+      const pct = val => Math.round((val / 3) * 100);
+      const crossHtml = crossNotes.length > 0
+        ? `<div style="margin-top:8px;padding:8px 10px;background:#fffbeb;border-left:3px solid var(--gold);border-radius:6px;font-size:0.83rem;color:#78350f;"><strong>ข้อสังเกตธาตุแทรก:</strong> ${crossNotes.join(' | ')}</div>`
+        : '';
+
+      document.getElementById('diagnosis-box').innerHTML = `
+        <span class="somutthan-tag">${patternType}</span>
+        <div style="font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:4px;">
+          สมุฏฐานเด่น: ${dominantText} (ตรวจ${handSide === 'right' ? 'ข้อมือขวา' : 'ข้อมือซ้าย'})
+        </div>
+        <div style="font-size:0.88rem;color:var(--emerald);font-weight:600;margin-bottom:10px;">
+          ประธานรสยาที่แนะนำ: ${mainTaste}
+        </div>
+        ${crossHtml}
+
+        <div class="bar-row" style="margin-top:10px;">
+          <div class="bar-label"><span>จุดที่ 1 นิ้วชี้ : วาตะ (ลม)</span><span>${levelNames[vata]}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct(vata)}%;background:var(--vata);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>จุดที่ 2 นิ้วกลาง : ปิตตะ (ไฟ)</span><span>${levelNames[pitta]}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct(pitta)}%;background:var(--pitta);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>จุดที่ 3 นิ้วนาง : เสมหะ (น้ำ)</span><span>${levelNames[semha]}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct(semha)}%;background:var(--semha);"></div></div>
+        </div>
+      `;
+
+      const syn = document.getElementById('syndrome-select').value;
+      const subId = document.getElementById('subsymptom-select').value;
+      const subObj = SUB_SYMPTOMS[syn].find(x => x.id === subId);
+
+      const userFlags = [];
+      if (document.getElementById('safe-warfarin').checked) userFlags.push('warfarin');
+      if (document.getElementById('safe-preg').checked) userFlags.push('preg');
+      if (document.getElementById('safe-gi').checked) userFlags.push('gi');
+      if (document.getElementById('safe-ht').checked) userFlags.push('ht');
+
+      const doshaScoresObj = { vata, pitta, semha };
+      const candidates = HERBAL_DB.filter(h => h.syndrome === syn).map(h => {
+        let matchScore = 0;
+        if (h.id === subObj.targetHerb) matchScore += 6;
+        h.primaryDosha.forEach(d => {
+          if (doshaScoresObj[d] >= 2) matchScore += doshaScoresObj[d] * 2;
+        });
+        const conflictFlags = h.flags.filter(f => userFlags.includes(f));
+        const tailoredKrasai = getTailoredKrasaiYa(h, vata, pitta, semha);
+        return { ...h, matchScore, conflictFlags, tailoredKrasai };
+      }).sort((a, b) => b.matchScore - a.matchScore);
+
+      const herbContainer = document.getElementById('herb-results');
+      herbContainer.innerHTML = '';
+
+      candidates.forEach((h, idx) => {
+        const isPrimary = idx === 0;
+        const hasConflict = h.conflictFlags.length > 0;
+        const flagLabels = {
+          warfarin: 'ใช้ยา Warfarin/ต้านเกล็ดเลือด',
+          preg: 'ตั้งครรภ์/ให้นมบุตร',
+          gi: 'โรคกระเพาะอาหาร',
+          ht: 'ความดันสูง/โรคไต/เบาหวาน'
+        };
+        const conflictText = h.conflictFlags.map(f => flagLabels[f]).join(', ');
+        const conflictMsg = hasConflict
+          ? `⚠️ แจ้งเตือนความปลอดภัยเฉพาะราย: ผู้ป่วยมีปัจจัยเสี่ยง (${conflictText}) โปรดหลีกเลี่ยงหรือพิจารณาตำรับทางเลือก! — ${h.caution}`
+          : `ข้อควรระวังมาตรฐาน: ${h.caution}`;
+
+        const card = document.createElement('div');
+        card.className = isPrimary ? 'herb-card' : 'herb-card alt';
+        card.innerHTML = `
+          <span class="rank-badge">${isPrimary ? 'ตำรับยาแนะนำอันดับ 1 (ตรงสมุฏฐานที่สุด)' : `ตำรับยาทางเลือกที่ ${idx}`}</span>
+          <h4 class="herb-title">${h.name}</h4>
+          <div class="herb-meta">
+            <div><strong>สมุฏฐาน:</strong> ${h.somutthanText}</div>
+            <div><strong>ลมกอง:</strong> ${h.wind}</div>
+            <div><strong>รสยาเด่น:</strong> ${h.tastes}</div>
+            <div><strong>รสยา 9 รส:</strong> ${h.taste9}</div>
+            <div><strong>กาล 3 / เวลาให้ยา:</strong> ${h.kal3}</div>
+            <div><strong>ธาตุ 4 ที่เหมาะสม:</strong> ${h.element4}</div>
+            <div class="krasai-highlight"><strong>💧 น้ำกระสายยาแนะนำ (ยักกระสายยา):</strong> ${h.tailoredKrasai}</div>
+            <div class="dosage-highlight"><strong>💊 ขนาดและวิธีใช้มาตรฐาน (บัญชียาหลักแห่งชาติ):</strong> ${h.dosage}</div>
+            <div style="grid-column: 1 / -1;"><strong>ยาประกอบแนะนำ:</strong> ${h.adjunct}</div>
+          </div>
+          <div class="safety-box ${hasConflict ? 'contraindicated' : ''}">${conflictMsg}</div>
+        `;
+        herbContainer.appendChild(card);
+      });
+
+      const synTitle = SYNDROME_NAMES[syn].replace(/^\d+\.\s*/, '');
+      const { kalText, elementText, timeVal } = getKalInfo();
+      const topHerb = candidates[0];
+      const altHerb = candidates[1] ? candidates[1].name : '-';
+
+      const pt0Traits = getTraitLabelsForPoint(0).join(', ') || 'ปกติ';
+      const pt1Traits = getTraitLabelsForPoint(1).join(', ') || 'ปกติ';
+      const pt2Traits = getTraitLabelsForPoint(2).join(', ') || 'ปกติ';
+
+      const crossLine = crossNotes.length ? `\n   หมายเหตุธาตุแทรก: ${crossNotes.join('; ')}` : '';
+
+      const soapText = `[PK-TD-Matrix Clinical Decision Support - รพ.พังโคน จ.สกลนคร]
+พัฒนาโดย: นายศาสตรา คำมุลตรี แพทย์แผนไทยปฏิบัติการ โรงพยาบาลพังโคน
+S: ผู้ป่วยมารับบริการด้วย${synTitle} (${subObj.label}) | คัดกรอง Red Flag: ไม่พบอาการอันตราย
+O: ตรวจชีพจรตรีธาตุ 3 จุดบน${handSide === 'right' ? 'ข้อมือขวา' : 'ข้อมือซ้าย'}
+   - จุดที่ 1 นิ้วชี้ (วาตะ): ${levelNames[vata]} [${pt0Traits}]
+   - จุดที่ 2 นิ้วกลาง (ปิตตะ): ${levelNames[pitta]} [${pt1Traits}]
+   - จุดที่ 3 นิ้วนาง (เสมหะ): ${levelNames[semha]} [${pt2Traits}]
+   - บริบท: ${kalText} | ธาตุเจ้าเรือน: ${elementText}
+A: สมุฏฐานวินิจฉัย: ${patternType} — ${dominantText} (ประธานรสยา: ${mainTaste})${crossLine}
+P: 1. พิจารณาจ่ายตำรับยาหลัก: ${topHerb.name}
+      - ขนาดและวิธีใช้: ${topHerb.dosage}
+      - น้ำกระสายยา: ${topHerb.tailoredKrasai}
+   2. ตำรับยาทางเลือก/ยาประกอบ: ${altHerb} / ${topHerb.adjunct}
+   3. คำแนะนำความปลอดภัย: ${topHerb.caution}
+   4. นัดติดตามอาการ (Follow-up) ภายใน 3–5 วัน (หากอาการแย่ลงหรือพบ Red Flag ให้พบแพทย์ทันที)`;
+
+      document.getElementById('soap-output').value = soapText;
+
+      if (!skipHistorySave) {
+        saveCaseToHistory({
+          time: timeVal,
+          syndrome: synTitle,
+          pattern: patternType,
+          dominant: dominantText,
+          topHerb: topHerb.name,
+          soap: soapText
+        });
+      }
+
+      document.getElementById('sec-4').classList.remove('hidden');
+      document.getElementById('sec-5').classList.remove('hidden');
+      document.getElementById('pill-2').classList.add('done');
+      document.getElementById('pill-4').classList.add('done');
+      document.getElementById('pill-5').classList.add('done');
+      scrollToCard('sec-4');
+    }
+
+    function renderCatalog() {
+      const filterSyn = document.getElementById('catalog-filter').value;
+      const query = document.getElementById('catalog-search').value.trim().toLowerCase();
+      const container = document.getElementById('catalog-list');
+      if (!container) return;
+
+      const filtered = HERBAL_DB.filter(h => {
+        const matchSyn = filterSyn === 'all' || h.syndrome === filterSyn;
+        const matchText = !query ||
+          h.name.toLowerCase().includes(query) ||
+          h.somutthanText.toLowerCase().includes(query) ||
+          h.tastes.toLowerCase().includes(query) ||
+          h.krasaiYa.toLowerCase().includes(query) ||
+          SYNDROME_NAMES[h.syndrome].toLowerCase().includes(query);
+        return matchSyn && matchText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="text-align:center;color:var(--muted);padding:20px;">ไม่พบตำรับยาที่ตรงกับคำค้นหา</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(h => `
+        <div class="herb-card alt">
+          <span class="rank-badge" style="background:var(--navy);">${SYNDROME_NAMES[h.syndrome]}</span>
+          <h4 class="herb-title">${h.name}</h4>
+          <div class="herb-meta">
+            <div><strong>สมุฏฐาน:</strong> ${h.somutthanText}</div>
+            <div><strong>ลมกอง:</strong> ${h.wind}</div>
+            <div><strong>รสยาเด่น:</strong> ${h.tastes}</div>
+            <div><strong>รสยา 9 รส:</strong> ${h.taste9}</div>
+            <div><strong>กาล 3 / เวลาให้ยา:</strong> ${h.kal3}</div>
+            <div><strong>ธาตุ 4:</strong> ${h.element4}</div>
+            ${isUnlocked ? `
+              <div class="krasai-highlight"><strong>💧 น้ำกระสายยา:</strong> ${h.krasaiYa}</div>
+              <div class="dosage-highlight"><strong>💊 ขนาดและวิธีใช้:</strong> ${h.dosage}</div>
+            ` : `
+              <div style="grid-column:1/-1;color:#92400e;background:#fffbeb;padding:6px 10px;border-radius:6px;font-size:0.8rem;">
+                🔒 ปลดล็อกรหัสผ่านเพื่อดูรายละเอียดน้ำกระสายยาและขนาดรับประทานมาตรฐาน
+              </div>
+            `}
+            <div style="grid-column: 1 / -1;"><strong>ยาประกอบแนะนำ:</strong> ${h.adjunct}</div>
+          </div>
+          <div class="safety-box">ข้อควรระวัง: ${h.caution}</div>
+        </div>
+      `).join('');
+    }
+
+    function copySoap() {
+      const box = document.getElementById('soap-output');
+      box.select();
+      box.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(box.value).then(() => {
+        showToast('คัดลอกเวชระเบียนลงคลิปบอร์ดเรียบร้อยแล้ว');
+      });
+    }
+
+    function resetAll() {
+      document.querySelectorAll('#redflag-list input[type="checkbox"], #sec-3 input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+        const p = cb.closest('.check-item');
+        if (p) p.classList.remove('checked-danger', 'checked-warn');
+      });
+      document.getElementById('redflag-alert').classList.remove('show');
+      document.getElementById('btn-analyze').disabled = false;
+
+      pointStates = [
+        { traits: [], level: 1, visited: true, manualOverride: false },
+        { traits: [], level: 1, visited: false, manualOverride: false },
+        { traits: [], level: 1, visited: false, manualOverride: false }
+      ];
+      selectPulsePoint(0);
+
+      document.getElementById('sec-4').classList.add('hidden');
+      document.getElementById('sec-5').classList.add('hidden');
+      document.getElementById('sec-locked-wall').classList.add('hidden');
+      document.getElementById('pill-2').classList.remove('done');
+      document.getElementById('pill-4').classList.remove('done');
+      document.getElementById('pill-5').classList.remove('done');
+      switchMainView('clinic');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
